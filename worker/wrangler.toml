@@ -1,0 +1,23 @@
+name = "digitalkada-autopilot"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[triggers]
+crons = ["* * * * *"]
+
+[ai]
+binding = "AI"
+
+[[kv_namespaces]]
+binding = "STATE"
+id = "__KV_ID__"
+
+[vars]
+GRAPH = "https://graph.instagram.com/v24.0"
+IG_USER_ID = "17841480760344192"
+VERIFY_TOKEN = "dkd-verify-zyurvT8a6h"
+OPS_KEY_SHA256 = "0000000000000000000000000000000000000000000000000000000000000000"   # set when the OPS_KEY secret is created
+OPS_KEY_MONITOR_SHA256 = "0000000000000000000000000000000000000000000000000000000000000000"
+VOICE_KEY_SHA256 = "0000000000000000000000000000000000000000000000000000000000000000"
+HOLD_POSTING = "0"   # held until the tech-page content is ready
+LIB_BASE = "https://shaazamaanshaji1-eng.github.io/digitalkada-reels"
