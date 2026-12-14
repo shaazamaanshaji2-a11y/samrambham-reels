@@ -16,13 +16,13 @@ _S = dict(
     metro=("അഞ്ജലി", "കിരൺ", "busy"), rubber=("ജോയി", "തോമസ്", "nature"), fishmarket=("സുമ", "ആന്റണി", "busy"), textile=("രമ്യ", "പ്രകാശ്", "indoor"),
     weddinghall=("കാവ്യ", "ശരത്", "busy"), classroom=("നിമ്മി", "ആദർശ്", "indoor"), library=("ഗ്രീഷ്മ", "അനൂപ്", "indoor"), gym=("റിയ", "ജസ്റ്റിൻ", "indoor"),
     salon=("സോണിയ", "വിനീത്", "indoor"), mobileshop=("ഹന്ന", "ഫഹദ്", "street"), bakery=("ജിഷ", "സാബു", "street"), hotellobby=("നീതു", "ജെയ്സൺ", "indoor"),
-    rooftop=("ആര്യ", "ശ്യാം", "night"), balcony=("അമ്മു", "വിവേക്", "nature"), kitchen=("ബിന്ദു", "രാജേഷ്", "indoor"), veranda=("ശാന്ത", "ബാലൻ", "nature"),
+    rooftop=("ആര്യ", "ശ്യാം", "night"), balcony=("അമ്മു", "വിവേക്", "nature"), kitchen=("ബിന്ദു", "രാജേഷ്", "indoor"), veranda=("ശശി", "ബാലൻ", "nature"),
     railway=("ഷീബ", "ദിനേശ്", "busy"), hostel=("അലീന", "സഞ്ജു", "indoor"), garage=("ഐശ്വര്യ", "ജിതിൻ", "indoor"), pharmacy=("സിനി", "പ്രവീൺ", "street"),
     tailor=("ഉഷ", "മോഹനൻ", "indoor"), homestay=("ടീന", "ജോമോൻ", "nature"), munnar=("സെലിൻ", "ബേസിൽ", "nature"), handloom=("ലീല", "കുമാർ", "indoor"),
     park=("ഗായത്രി", "അനന്തു", "nature"), juiceshop=("റസിയ", "നൗഷാദ്", "street"), foodcourt=("മരിയ", "ഡെന്നിസ്", "busy"), akshaya=("സുധ", "രമേശ്", "busy"),
     photocopy=("അശ്വതി", "ഉണ്ണി", "street"), petrolpump=("സന്തോഷ്", "ഷിബു", "street"), courier=("ജയ", "അരവിന്ദ്", "street"), gulfoffice=("ഷഹാന", "ആസിഫ്", "indoor"),
     gulfroom=("നസീർ", "ഷംസു", "indoor"), mall=("സുമയ്യ", "ജാഫർ", "busy"),
-    houseboat=("ലക്ഷ്മി", "ബൈജു", "nature"), jetty=("ഫാത്തിമ", "അജ്മൽ", "nature"), canal=("പ്രിയ", "സുനിൽ", "nature"), sunset=("രശ്മി", "ലിജോ", "nature"))   # BlueShell scenes
+    houseboat=("ശ്രീജിത്ത്", "ബൈജു", "nature"), jetty=("റിയാസ്", "അജ്മൽ", "nature"), canal=("അനീഷ്", "സുനിൽ", "nature"), sunset=("മനു", "ലിജോ", "nature"))   # BlueShell scenes
 SCENES = {k: dict(dir="" if k == "teashop" else k, names=(a, b), amb=m) for k, (a, b, m) in _S.items()}
 # a script written for one of the 4 original settings can play in any of these compatible places
 GROUPS = {
