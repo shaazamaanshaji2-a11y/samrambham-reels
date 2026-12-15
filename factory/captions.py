@@ -47,7 +47,7 @@ OFFICIAL = {}
 def caption(s, head):
     """s: script (needs id, segment, base, kw; optional cap_ml/cap_en/cap_mg). head: the first line people see (hook)."""
     base, kw, seg = s["base"], s["kw"], s.get("segment", "")
-    t, g = TOPIC.get(base, TOPIC["WEBSITE"]), SEGMENT.get(seg, {})
+    t, g = TOPIC.get(base, TOPIC["SHOPS"]), SEGMENT.get(seg, {})
     tags = hashtags(s["id"], base, seg, s.get("topic") or "co")
     def build(with_seg):
         # 27 Nov weekly review: reels show only the first caption line or two, and viewers leave at ~6 s, before the end card.
