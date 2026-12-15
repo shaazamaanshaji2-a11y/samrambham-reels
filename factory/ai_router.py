@@ -86,7 +86,7 @@ def _call(name, messages, json_mode, max_tokens, temperature, timeout):
         if name == "gemini": body["reasoning_effort"] = "low"; body["max_tokens"] = max(max_tokens, 4000)   # thinking tokens count against max_tokens
         if name == "nvidia": timeout = min(timeout, 90)
         if name == "sarvam": body["reasoning_effort"] = "low"; body["max_tokens"] = max(max_tokens, 9000); body["frequency_penalty"] = 0.3   # 15 Dec: long Malayalam JSON was cut off
-        if json_mode and name not in ("cohere", "sarvam"):   # 15 Dec: Sarvam json mode runs away into blank lines body["response_format"] = {"type": "json_object"}
+        if json_mode and name not in ("cohere", "sarvam"): body["response_format"] = {"type": "json_object"}   # 15 Dec: Sarvam json mode runs away into blank lines
         req = urllib.request.Request(base + "/chat/completions", data=json.dumps(body).encode(),
                                      headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json", **({"api-subscription-key": key} if name == "sarvam" else {}), **UA, **hdr})
         try:
