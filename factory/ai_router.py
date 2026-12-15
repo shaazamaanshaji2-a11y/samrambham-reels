@@ -17,13 +17,13 @@ PROVIDERS = {
     "nvidia":     ("NVIDIA_API_KEY", "https://integrate.api.nvidia.com/v1", "auto", {}),
     "cloudflare": ("CF_AI_TOKEN", "https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}/ai/v1", "@cf/meta/llama-3.3-70b-instruct-fp8-fast", {}),
     "xai":        ("XAI_API_KEY", "https://api.x.ai/v1", "grok-3-mini", {}),
-    "zai":        ("ZAI_API_KEY", "https://api.z.ai/api/paas/v4", "glm-4.5-flash", {}),
+    "zai":        ("ZAI_API_KEY", "https://api.z.ai/api/paas/v4", "glm-4.7-flash,glm-4.5-flash", {}),
     "cohere":     ("COHERE_API_KEY", "https://api.cohere.ai/compatibility/v1", "command-a-03-2025", {}),
     "github":     ("GH_MODELS_TOKEN", "https://models.github.ai/inference", "openai/gpt-4.1", {}),   # 15 Dec: free GitHub Models via the workflow token (no signup)
     "sarvam":     ("SARVAM_API_KEY", "https://api.sarvam.ai/v1", "sarvam-105b", {}),   # 15 Dec: Indian, Malayalam-native, free per token
     "sambanova":  ("SAMBANOVA_API_KEY", "https://api.sambanova.ai/v1", "Meta-Llama-3.3-70B-Instruct", {}),
 }
-DEFAULT_ORDER = ["sarvam", "groq", "openrouter", "gemini", "mistral", "nvidia", "zai", "cohere", "xai", "cloudflare"]
+DEFAULT_ORDER = ["sarvam", "zai", "groq", "openrouter", "gemini", "mistral", "nvidia", "cohere", "xai", "cloudflare"]
 USAGE = os.environ.get("AI_USAGE_FILE", "ai_usage.json")
 DAILY_CAP = int(os.environ.get("AI_DAILY_CAP", "400"))   # calls per provider per day, a safety net under free limits
 
