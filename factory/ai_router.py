@@ -110,7 +110,8 @@ def parse_json(txt):
     t = txt.strip()
     if t.startswith("```"): t = t.split("\n", 1)[1].rsplit("```", 1)[0]
     a, b = t.find("{"), t.rfind("}")
-    return json.loads(t[a:b + 1])
+    try: return json.loads(t[a:b + 1])
+    except Exception: return json.loads(t[a:b + 1], strict=False)   # 15 Dec: Sarvam puts raw newlines inside strings
 
 def chat(messages, json_mode=True, max_tokens=6000, temperature=0.8, timeout=180, validate=None, only=None):
     """Returns (answer, provider, model). answer is a dict when json_mode. Raises RuntimeError if every provider failed."""
@@ -122,7 +123,7 @@ def chat(messages, json_mode=True, max_tokens=6000, temperature=0.8, timeout=180
             txt, model = _call(name, messages, json_mode, max_tokens, temperature, timeout)
             u["calls"][name] = u["calls"].get(name, 0) + 1; _save(u)
             try: out = parse_json(txt) if json_mode else txt
-            except Exception: raise ValueError(f"{model} gave non-JSON: {txt[:200]!r}")
+            except Exception: raise ValueError(f"{model} gave non-JSON ({len(txt)} chars, ends {txt[-160:]!r}): {txt[:120]!r}")
             if validate: validate(out)
             print(f"[ai] {name} ({model}) answered in {time.time() - t0:.0f}s", flush=True)
             return out, name, model
