@@ -19,9 +19,10 @@ PROVIDERS = {
     "xai":        ("XAI_API_KEY", "https://api.x.ai/v1", "grok-3-mini", {}),
     "zai":        ("ZAI_API_KEY", "https://api.z.ai/api/paas/v4", "glm-4.5-flash", {}),
     "cohere":     ("COHERE_API_KEY", "https://api.cohere.ai/compatibility/v1", "command-a-03-2025", {}),
+    "github":     ("GH_MODELS_TOKEN", "https://models.github.ai/inference", "openai/gpt-4.1", {}),   # 15 Dec: free GitHub Models via the workflow token (no signup)
     "sambanova":  ("SAMBANOVA_API_KEY", "https://api.sambanova.ai/v1", "Meta-Llama-3.3-70B-Instruct", {}),
 }
-DEFAULT_ORDER = ["openrouter", "gemini", "groq", "mistral", "nvidia", "zai", "sambanova", "cohere", "xai", "cloudflare"]
+DEFAULT_ORDER = ["github", "sambanova", "gemini", "groq", "openrouter", "mistral", "nvidia", "zai", "cohere", "xai", "cloudflare"]
 USAGE = os.environ.get("AI_USAGE_FILE", "ai_usage.json")
 DAILY_CAP = int(os.environ.get("AI_DAILY_CAP", "400"))   # calls per provider per day, a safety net under free limits
 
