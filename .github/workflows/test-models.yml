@@ -1,0 +1,11 @@
+name: test-models
+on: workflow_dispatch
+permissions: { models: read, contents: read }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { T: "${{ github.token }}" }
+        run: |
+          for m in openai/gpt-4.1 openai/gpt-4o meta/llama-4-maverick-17b-128e-instruct-fp8; do
+          echo "== $m"; curl -s -m 60 -w "\nHTTP %{http_code}\n" https://models.github.ai/inference/chat/completions -H "Authorization: Bearer $T" -H "Content-Type: application/json" -H "User-Agent: Mozilla/5.0 (rl-kerala-reels ai-writer)" -H "Accept: application/json" -d "{\"model\":\"$m\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply as JSON {\\\"t\\\": a short Malayalam greeting}\"}],\"max_tokens\":4000,\"response_format\":{\"type\":\"json_object\"}}" | head -c 700; done
