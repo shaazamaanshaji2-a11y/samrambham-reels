@@ -156,3 +156,4 @@ HOOK_RULES = ("HOOK (most important, decides reach): the reel opens with ONE rea
               "decision, with a number or a contrast where natural (e.g. 'Instagram undallo, pinne website enthinu?', 'Website cheyyum munpu ee 5 karyam', "
               "'App venamo PWA mathiyo? 15 second-il'). Then 2-3 fast, useful answers, then a punchline worth sending to a business-owner friend. "
               "Use the words people search: 'website', 'online shop', 'app', 'Instagram automation', 'Kerala' in the caption's first line (never a price).")
+
