@@ -5,7 +5,7 @@ Never prices, fees, quotes, offers, discounts or "free"; never promise approvals
 The worker (worker/src/niche.js) must hold the same topics, keywords and REEL_SHARE (= SHARE here, sum 1.0)."""
 
 NEW7 = ['acc', 'tm', 'fssai', 'iec', 'pay', 'hire', 'staff', 'contract', 'price', 'gtm', 'fundfit', 'dpr', 'nri', 'pg']
-DIRS = {"co": "bank", **{t: f"bank/{t}" for t in NEW7}}
+DIRS = {"co": "bank/co", **{t: f"bank/{t}" for t in NEW7}}
 SHARE = {'co': 0.09, 'acc': 0.08, 'tm': 0.07, 'fssai': 0.07, 'iec': 0.06, 'pay': 0.06, 'hire': 0.07, 'staff': 0.06, 'contract': 0.07, 'price': 0.08, 'gtm': 0.08, 'fundfit': 0.07, 'dpr': 0.05, 'nri': 0.05, 'pg': 0.04}
 assert abs(sum(SHARE.values()) - 1.0) < 1e-9
 BASES = {'co': ['SHOPS', 'KSMART'], 'acc': ['ITR', 'ACCOUNTS'], 'tm': ['TRADEMARK', 'BRAND'], 'fssai': ['FSSAI', 'FOOD'], 'iec': ['IEC', 'EXPORT'], 'pay': ['ESIC', 'PAYROLL'], 'hire': ['HIRING', 'INTERVIEW'], 'staff': ['STAFF', 'OFFERLETTER'], 'contract': ['CONTRACT', 'VENDOR'], 'price': ['PRICING', 'MARGIN'], 'gtm': ['GTM', 'FIRSTSALE'], 'fundfit': ['FUNDFIT', 'WORKINGCAP'], 'dpr': ['PROJECTREPORT', 'DPR'], 'nri': ['PRAVASI', 'NORKA'], 'pg': ['GATEWAY', 'PAYMENT']}

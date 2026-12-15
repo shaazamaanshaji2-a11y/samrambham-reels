@@ -94,8 +94,8 @@ def runway():
         m = json.load(urllib.request.urlopen("https://shaazamaanshaji2-a11y.github.io/samrambham-reels/manifest.json", timeout=60))
         left = {t: (v.get("reel_scripts", 0) if isinstance(v, dict) else v) for t, v in m.get("bank_left_by_topic", {}).items()}
     except Exception: left = {}
-    per_day = 44    # BlueShell: plan for the full Instagram-limit stage (~44 reels a day) so the backup is always ahead of the ramp
-    return sorted(((left.get(t, 0) / max(0.5, topics.SHARE.get(t, 0.02) * per_day), t) for t in topics.DIRS if t != "co" and t in PREFIX))
+    per_day = 95    # 15 Dec (owner): post as many as possible, at least 95 a day
+    return sorted(((left.get(t, 0) / max(0.5, topics.SHARE.get(t, 0.02) * per_day), t) for t in topics.DIRS if t in PREFIX))
 
 def lessons():
     """bank/LESSONS.md, written every Sunday by weekly_review.py from the best vs worst reels"""

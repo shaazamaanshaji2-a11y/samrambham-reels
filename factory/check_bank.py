@@ -108,7 +108,7 @@ for s in banks["reels"]:
 import importlib.util
 _b1 = importlib.util.spec_from_file_location("b1", f"{ROOT}/bank/batch01.py"); _m = importlib.util.module_from_spec(_b1); _b1.loader.exec_module(_m)
 ctas = {"co": {_m.CTA_START, _m.CTA_NAME, _m.CTA_AFTER, _m.CTA_DOCS}, **{t: set(v) for t, v in topics.CTAS.items()}}
-PREFIX = {"co": "ws", "shop": "sp", "pwa": "pw", "app": "ap", "soft": "sw", "uiux": "ux", "fix": "fx", "insta": "ig", "book": "bk", "aic": "ac", "crm": "cr", "bill": "bl", "dash": "db", "qr": "qr", "care": "dm"}
+PREFIX = {"co": "kl", "acc": "ac", "tm": "tm", "fssai": "fs", "iec": "ie", "pay": "py", "hire": "hr", "staff": "sf", "contract": "ct", "price": "pr", "gtm": "gm", "fundfit": "ff", "dpr": "dp", "nri": "nr", "pg": "pg"}
 for name in ("reels", "carousels", "posters", "stories"):
     for x in banks[name]:
         t = x.get("topic") or "co"
