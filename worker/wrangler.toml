@@ -14,7 +14,7 @@ id = "__KV_ID__"
 
 [vars]
 GRAPH = "https://graph.instagram.com/v24.0"
-IG_USER_ID = "0"   # set after the Instagram token step
+IG_USER_ID = "17841451870905649"   # @samrambham_kerala (app: old Executionwithshaaz app 1004382019141387, Instagram login)
 VERIFY_TOKEN = "smb-verify-6936650f44"
 OPS_KEY_SHA256 = "0000000000000000000000000000000000000000000000000000000000000000"   # set when the OPS_KEY secret is created
 OPS_KEY_MONITOR_SHA256 = "0000000000000000000000000000000000000000000000000000000000000000"
