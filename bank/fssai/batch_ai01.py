@@ -16,8 +16,3 @@ duo('fsd004', 'cafe_owner', 'A', 'cafe', 'FSSAI രജിസ്ട്രേഷ�
  cap_en='FSSAI, licence, GST, Kerala – Which is needed for a cafe?',
  cap_mg='FSSAI, licence, GST, Kerala – Cafeinu eth venam?')
 
-duo('fst006', 'home_baker', 'B', 'home', '3 കാര്യം: ഹോം ബേക്കർക്ക് FSSAI വേണോ?', [('A', 'wide', 'അരുണേ, എന്റെ വീട്ടിലെ കേക്ക് ബിസിനസ് ആരംഭിക്കാൻ മൂന്ന് കാര്യങ്ങൾ അറിയണം.'), ('V', 'V', 'സ്നേഹേ, 1. 1.5 കോടി വരെ വരുമാനത്തിന് രജിസ്ട്രേഷൻ മാത്രം മതിയാകും.'), ('A', 'A', '2. 14‑digit നമ്പർ ലേബലിൽ ചേർക്കുക.'), ('V', 'wide', '3. ലൈസൻസ് ആവശ്യമെങ്കിൽ, ഓരോ പ്രീമിസിനും ഒരു ലൈസൻസ്.'), ('V', 'V', 'പിഴ ഒഴിവാക്കാൻ ലേബൽ ശരിയായി പ്രദർശിപ്പിക്കുക.'), ('A', 'wide', 'ഇപ്പോൾ രജിസ്ട്രേഷൻ ഫോം നിറയ്ക്കാം.')],
- 'റജിസ്ട്രേഷൻ, ലേബൽ, ലൈസൻസ്.\nപിഴ ഇല്ലാതെ തുടങ്ങാം.', topics.CTAS['fssai'][0], theme='tip',
- cap_ml='FSSAI, licence, GST, Kerala - ഹോം ബേക്കർക്ക് മൂന്നു പ്രധാന കാര്യങ്ങൾ?',
- cap_en='FSSAI, licence, GST, Kerala – Three key points for home bakers?',
- cap_mg='FSSAI, licence, GST, Kerala – Home bakerinu moonu mukhya points?')
