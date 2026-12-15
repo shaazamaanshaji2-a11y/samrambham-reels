@@ -1,1 +1,1 @@
-{"day": "2026-12-15", "calls": {"groq": 58, "cloudflare": 107, "openrouter": 1, "sarvam": 166, "zai": 2}, "fails": {"openrouter": 296, "gemini": 296, "groq": 235, "cloudflare": 234, "github": 15, "sambanova": 15, "sarvam": 176, "zai": 161}}
+{"day": "2026-12-15", "calls": {"groq": 60, "cloudflare": 107, "openrouter": 1, "sarvam": 177, "zai": 3}, "fails": {"openrouter": 309, "gemini": 309, "groq": 248, "cloudflare": 247, "github": 15, "sambanova": 15, "sarvam": 191, "zai": 174}}
