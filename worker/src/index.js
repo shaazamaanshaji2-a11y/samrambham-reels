@@ -175,7 +175,7 @@ async function shoutPost(env) {   // daily 12:47: post the oldest queued shout-o
   if (!names.length) { queue.shift(); await kvPut(env, "shout_queue", queue); return; }
   const cols = names.length > 10 ? 2 : 1;
   const tags = names.map((u, i) => ({ username: u, x: cols === 1 ? 0.5 : (i % 2 ? 0.72 : 0.28), y: Math.min(0.9, 0.36 + (cols === 1 ? i : Math.floor(i / 2)) * 0.055) }));
-  const head = q.kind === "top" ? "Thank you to our top supporters this month 🏆" : "Welcome to the Digital Kada family 🙏 Thank you for following!";
+  const head = q.kind === "top" ? "Thank you to our top supporters this month 🏆" : "Welcome to the Samrambham Kerala family 🙏 Thank you for following!";
   const cap = `${head}\n\n${names.map(u => "@" + u).join(" ")}\n\n${SHOUT_CTA}`;
   const c = await graph(env, `${env.IG_USER_ID}/media`, { image_url: `${env.LIB_BASE}/${img.image}`, caption: cap, user_tags: JSON.stringify(tags) });
   await waitReady(env, c.id); const pub = await graph(env, `${env.IG_USER_ID}/media_publish`, { creation_id: c.id });
@@ -521,12 +521,12 @@ async function legalKind(env, text) {   // true when they describe a legal dispu
   if (!LEGAL_HINT.test(text)) return false;
   try {
     const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [
-      { role: "system", content: "A person wrote to @digital.kada, a small tech team from Kerala that builds websites, apps and software for businesses. Answer yes or no: is the person describing a legal dispute or legal trouble of their own (a partner or co-founder dispute, a court case or order, arbitration, a police complaint, being cheated, assets or money taken, problems with their own lawyer, a legal notice against them)? Asking how to register a company, about a GST notice, or for an agreement to avoid future disputes is no." },
+      { role: "system", content: "A person wrote to @samrambham_kerala, a Kerala page that helps business owners with licences, GST and accounts, trademarks, FSSAI, exports, staff, contracts, pricing, getting customers, loans and project reports. Answer yes or no: is the person describing a legal dispute or legal trouble of their own (a partner or co-founder dispute, a court case or order, arbitration, a police complaint, being cheated, assets or money taken, problems with their own lawyer, a legal notice against them)? Asking how to register a company, about a GST notice, or for an agreement to avoid future disputes is no." },
       { role: "user", content: String(text).slice(0, 800) }], max_tokens: 3 });
     return /^\s*yes/i.test(String(r.response || ""));
   } catch (e) { return true; }   // the words matched and the AI is down: a lawyer offer is safer than sales questions
 }
-const BOT_LEGAL = `You reply to Instagram DMs for @digital.kada, a small tech team from Kerala that builds websites, apps and software for businesses. This person describes a problem or complaint. Rules: short, max 3 sentences, warm and calm; say sorry to hear it, never argue, never blame anyone, never give legal advice; ask for a phone number so the owner can call them personally. Do not introduce yourself as an assistant, AI or bot.`;
+const BOT_LEGAL = `You reply to Instagram DMs for @samrambham_kerala, a Kerala page that helps business owners with licences, GST and accounts, trademarks, FSSAI, exports, staff, contracts, pricing, getting customers, loans and project reports. This person describes a problem or complaint. Rules: short, max 3 sentences, warm and calm; say sorry to hear it, never argue, never blame anyone, never give legal advice; ask for a phone number so the owner can call them personally. Do not introduce yourself as an assistant, AI or bot.`;
 function fallbackReply(thread, topic = "co", lang = "en") {
   const FALLBACK_Q = BOT[topic]().fq;
   const last = thread[thread.length - 1]?.content || "";
@@ -547,9 +547,9 @@ function fallbackReply(thread, topic = "co", lang = "en") {
 }
 const ML_STYLE = `Malayalam style (very important): write like a friendly Kerala person typing on WhatsApp, NOT like a translation or a textbook.
 - Short sentences. Everyday spoken words: ഉണ്ടോ, ആണോ, ചെയ്യാം, നോക്കാം, പറയാമോ, കുഴപ്പമില്ല, ശരി.
-- Keep common tech words in English letters: website, app, online shop, software, design, Instagram, booking, payment, domain, phone number, call, team, project.
+- Keep common business words in English letters: GST, licence, FSSAI, trademark, loan, bank, project report, PF, ESI, staff, contract, phone number, call.
 - Never use bookish or rare words (avoid: അയച്ചുകയറ്റുന്ന, ആഗ്രഹിക്കുന്നു, അതിനാൽ, പരിശോധിക്കാൻ, ശരിയായിരിക്കുന്നുവെങ്കിൽ, താങ്കൾ, ഇഷ്ടമുള്ളതെത്രയും).
-- Good examples: "Bakery ആണല്ലേ 👍 ഇപ്പോൾ order എങ്ങനെയാണ് എടുക്കുന്നത്?" / "കുഴപ്പമില്ല 🙂 website ആണോ app ആണോ നോക്കുന്നത്?" / "ഒരു call-ൽ ഇത് പെട്ടെന്ന് clear ആക്കാം. Phone number ഒന്ന് തരാമോ?"
+- Good examples: "Bakery ആണല്ലേ 👍 ഇപ്പോൾ order എങ്ങനെയാണ് എടുക്കുന്നത്?" / "കുഴപ്പമില്ല 🙂 കട തുടങ്ങാനാണോ, ഉള്ള ബിസിനസിനാണോ?" / "ഒരു call-ൽ ഇത് പെട്ടെന്ന് clear ആക്കാം. Phone number ഒന്ന് തരാമോ?"
 - One question at a time. At most 3 short lines.`;
 async function geminiMl(env, sys, thread) {   // Malayalam reads far more natural from Gemini (free tier) than from Llama
   if (!env.GEMINI_API_KEY) { await log(env, "gemini: no key"); return ""; }
@@ -577,7 +577,7 @@ async function geminiAsk(env, sys, user) {   // short one-off answer (comment qu
   return "";
 }
 const QWORDS = /\?|ഉണ്ടോ|ആണോ|എങ്ങനെ|എന്ത്|എത്ര|ഏത്|എപ്പോൾ|പറ്റുമോ|വേണോ|\b(how|what|when|which|why|is it|can i|do i|should|undo|aano|engane|enthu|ethra|eppo|pattumo|veno)\b/i;
-const CQ_SYS = "You run @digital.kada (a small Kerala tech team: websites, online shops, PWAs, apps, custom software, Instagram automation). Start with a short warm thank-you for asking, then answer the question in 1-2 plain sentences only from general, safe knowledge. Never a price, quote, timeline or promised result; never name or blame any company or freelancer; never mention staff. End by inviting them to DM us about their project. Reply in the language they wrote in.";
+const CQ_SYS = "You run @samrambham_kerala (a Kerala page that helps business owners with licences, GST and accounts, trademarks, FSSAI, exports, staff, contracts, pricing, getting customers, loans and project reports). Start with a short warm thank-you for asking, then answer the question in 1-2 plain sentences only from general, safe knowledge. Never a price, quote, timeline or promised result; never name or blame any company or freelancer; never mention staff. End by inviting them to DM us about their business. Reply in the language they wrote in.";
 const BOOKISH_ML = /അയച്ചുകയറ്റ|ആഗ്രഹിക്കുന്നു|ശരിയായിരിക്കുന്നു|ഇഷ്ടമുള്ളതെത്രയും|താങ്കൾ|അതിനാൽ|ആയതിനാൽ/;
 const noNumber = t => t && !/(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}/.test(t) ? t : "";   // a reply that reads out a phone number is never sent
 // 8 Dec: Instagram doesn't send us the owner's hand-typed DMs (no message_echoes webhook), so before each AI reply read the
@@ -626,9 +626,9 @@ function regexLead(thread, topic = "co") {   // no AI: read each answer that fol
   return { topic, business, role: ans(/founder raising money/i), interstate: ans(/other states|amazon/i), founders: ans(/how many founders|founders/i), nri: /nri|gulf|dubai|saudi|qatar|ഗൾഫ്|ദുബായ്|സൗദി|ഖത്തർ|മസ്കറ്റ്/i.test(all), traction, timeline,
     phone, language: /english|ഇംഗ്ലീഷ്/i.test(all) ? "English" : /malayalam|മലയാളം/i.test(all) ? "Malayalam" : "", intent: !phone ? "low" : strong && soon ? "high" : "medium", can_afford_30k: strong ? "likely" : "unclear", reason: "Summary made without AI; open the chat for details" };
 }
-const LEAD_SCHEMA = {   // Digital Kada 13 Dec: project details (field names kept so the lead board still works)
-  co: `{"business":"one short English line: what their business is and what they want built (website / online shop / app / software / automation etc.)","founders":"","nri":false,"traction":"current setup they mentioned (existing site, Instagram, Excel...)","timeline":"when they want it, as they wrote it","phone":"","language":"","best_time":"when they said to call, as they wrote it","budget":"the budget they shared, exactly as they wrote it, or \"not shared\"","location":"where they are (city / country), if said","occasion":"","intent":"high|medium|low","can_afford_30k":"likely|unclear|unlikely","reason":""}`,
-  ...Object.fromEntries(Object.keys(NEWT).map(t => [t, `{"business":"one short English line: what their business is and what they want built (website / online shop / app / software / automation etc.)","founders":"","nri":false,"traction":"current setup they mentioned (existing site, Instagram, Excel...)","timeline":"when they want it, as they wrote it","phone":"","language":"","best_time":"when they said to call, as they wrote it","budget":"the budget they shared, exactly as they wrote it, or \"not shared\"","location":"where they are (city / country), if said","occasion":"","intent":"high|medium|low","can_afford_30k":"likely|unclear|unlikely","reason":""}`])),
+const LEAD_SCHEMA = {   // Samrambham Kerala 13 Dec: project details (field names kept so the lead board still works)
+  co: `{"business":"one short English line: what their business is and what help they need (licence / GST / trademark / FSSAI / loan / staff / contract etc.)","founders":"","nri":false,"traction":"what they already have (registrations, licences, accountant, loan...)","timeline":"when they want it, as they wrote it","phone":"","language":"","best_time":"when they said to call, as they wrote it","budget":"the budget they shared, exactly as they wrote it, or \"not shared\"","location":"where they are (city / country), if said","occasion":"","intent":"high|medium|low","can_afford_30k":"likely|unclear|unlikely","reason":""}`,
+  ...Object.fromEntries(Object.keys(NEWT).map(t => [t, `{"business":"one short English line: what their business is and what help they need (licence / GST / trademark / FSSAI / loan / staff / contract etc.)","founders":"","nri":false,"traction":"what they already have (registrations, licences, accountant, loan...)","timeline":"when they want it, as they wrote it","phone":"","language":"","best_time":"when they said to call, as they wrote it","budget":"the budget they shared, exactly as they wrote it, or \"not shared\"","location":"where they are (city / country), if said","occasion":"","intent":"high|medium|low","can_afford_30k":"likely|unclear|unlikely","reason":""}`])),
   legal: `{"business":"2 short lines in English: what went wrong and what they want","founders":"","nri":false,"traction":"","timeline":"","phone":"","language":"","best_time":"when they said to call"}`,
 };
 async function extractLead(env, thread, topic = "co") {
@@ -652,7 +652,7 @@ const srcLine = (t, ml) => SOURCES[t] ? (ml ? "\n\n📚 Official source: " : "\n
 let _upd = null;   // latest official changes found by rules_watch.py (bank/FACT_UPDATES.md), cached an hour
 async function factUpdates(env, topic) {
   try {
-    if (!_upd || Date.now() - _upd.t > 36e5) { const r = await fetch("https://raw.githubusercontent.com/shaazamaanshaji1-eng/digitalkada-reels/main/bank/FACT_UPDATES.md", { signal: AbortSignal.timeout(4000) }); if (r.ok) _upd = { t: Date.now(), x: await r.text() }; }
+    if (!_upd || Date.now() - _upd.t > 36e5) { const r = await fetch("https://raw.githubusercontent.com/shaazamaanshaji2-a11y/samrambham-reels/main/bank/FACT_UPDATES.md", { signal: AbortSignal.timeout(4000) }); if (r.ok) _upd = { t: Date.now(), x: await r.text() }; }
     const L = (_upd?.x || "").split("\n").filter(l => l.includes(`[${topic}]`));
     return L.length ? "\nLATEST OFFICIAL CHANGES (these override anything above that they contradict):\n" + L.slice(-8).join("\n") : "";
   } catch (e) { return ""; }
@@ -712,7 +712,7 @@ async function refreshIgToken(env) {   // Instagram-login tokens last 60 days; r
   if (!tok || Date.now() - at < 7 * 864e5) return;
   const r = await (await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(tok)}`)).json();
   if (r.access_token) { await env.STATE.put("ig_login_token", r.access_token); await env.STATE.put("ig_login_token_set", String(Date.now())); await log(env, "instagram DM token refreshed"); }
-  else { await log(env, `ERROR token refresh: ${r.error?.message}`); await discord(env, `⚠️ Instagram DM token refresh failed: ${r.error?.message}. Generate a new token in the Digital Kada Autopilot app.`); }
+  else { await log(env, `ERROR token refresh: ${r.error?.message}`); await discord(env, `⚠️ Instagram DM token refresh failed: ${r.error?.message}. Generate a new token in the Samrambham Kerala Autopilot app.`); }
 }
 async function sendMsg(env, recipient, text, buttons = []) {
   try { const rid = arguments[1]?.id; if (rid) await env.STATE.delete(`pend:${rid}`); } catch (e) {}
@@ -732,7 +732,7 @@ async function sendDM(env, to, text, buttons = []) { return sendMsg(env, { id: t
 // Their reply -> the bot talks (free AI, short, no money, no promises) -> when they agree, the next reel on the agreed topic is posted
 // with them as collaborator (they accept the invite) and they get a DM. Anything about payment, contracts or things the bot can't answer -> owner on Discord.
 const COLLAB_U = new Set(COLLAB_TARGETS.map(t => t.u.toLowerCase()));
-const COLLAB_SYS = `You reply in Instagram DMs for @digital.kada, a faceless Malayalam page with simple tech tips for business owners. Be brief and friendly; never promise money, free trips or anything; ask what kind of collab post they have in mind; say the owner will confirm details.`;
+const COLLAB_SYS = `You reply in Instagram DMs for @samrambham_kerala, a faceless Malayalam page with simple business tips for business owners. Be brief and friendly; never promise money, free trips or anything; ask what kind of collab post they have in mind; say the owner will confirm details.`;
 async function collabSent(env, rid, text) {
   const k = `collab:${rid}`; if (await kv(env, k, null)) return;
   const p = await igProfile(env, rid); const u = (p.username || "").toLowerCase();
@@ -889,14 +889,14 @@ const OPT_OUT = /^\s*(stop|unsubscribe|not interested|no thanks|no thank you|don
 // 9 Dec (owner): the bot should hold a real conversation and spot EVERY service the person may need, not only the one they
 // commented about (e.g. came for GST, but has 50+ staff -> POSH, PF/ESIC, HR systems), then close towards a call.
 const DISCOVERY_BASE = `CONVERSATION SKILL (very important):
-- Be a friendly, curious Kerala tech person who explains things simply. React to what they said, add one useful tip, then ask ONE short question.
-- Quietly learn: what their business does and where, what they want built, what they use today (Instagram, WhatsApp orders, Excel, an old website), who will use it, and when they want it.
-- One keyword is only the starting point: a person may need more than one of our services. As the chat goes on, notice other needs from what they say (Instagram automation -> a landing page or online shop to send people to; a new website -> domain, business email, booking or payments; an online shop -> Instagram automation, billing; a clinic -> booking + website; a restaurant -> QR menu + online orders). Mention at most ONE extra idea, only when it fits what they said, as a short question ("Would a simple landing page help, so Instagram visitors can enquire?").
+- Be a friendly, curious Kerala business helper who explains things simply. React to what they said, add one useful tip, then ask ONE short question.
+- Quietly learn: what their business does and where, what they need help with, what they already have (registrations, licences, an accountant, a loan), and when they need it done.
+- One keyword is only the starting point: a person may need more than one kind of help. As the chat goes on, notice other needs from what they say (a new shop -> licences, GST, FSSAI for food; first staff -> PF/ESI and an appointment letter; a bank loan -> a project report; a new brand -> trademark; online selling -> payment gateway). Mention at most ONE extra idea, only when it fits what they said, as a short question.
 - Spot what else would help ONLY when they clearly point to it: selling products -> online shop and payments; many enquiries -> CRM or Instagram automation; appointments -> booking system; owner abroad or many branches -> dashboard; restaurant -> QR menu; an old site -> a health check and domain access.
 - Never list many things at once, never push, never invent a need they did not mention.
 - Closing: once you know the business and what they want, say a short call is the quickest way to understand the project, and ask for their phone number and preferred language.`;
 const DISCOVERY = DISCOVERY_BASE + "\n- Full list of our topics (any of these can be the real need): " + Object.values(TOPICS).map(t => t.label).filter(Boolean).join(", ") + ".";
-const FACT_RULES = "Hard rules: Plans change: if you use project details from earlier in the chat (the project, features, timeline), never treat them as final. First ask in one short simple line if the plan is still the same or something changed (e.g. \"Last time you said a website for your bakery. Is it the same, or did something change?\"). If they say it changed, forget the old details and ask again. never say the person needs, wants or plans something they did not say themselves (if they answered 'No' or 'Ok', do not invent a need). Never read out, guess or 'confirm' a phone number; if you need it, simply ask for it. If they ask for OUR number or how to contact us, never give or repeat any number: say the team will call them and ask which number to call (WhatsApp is fine too). If they say a number is wrong, just ask for the right one. Once the person states a clear goal or need (e.g. 'I need a website for my clinic', 'I want an online shop'), stop asking discovery questions: say a short call is the quickest way to plan it and ask for their phone number. If they ask you a direct question (e.g. 'Which channel first?'), answer it first in 1-2 practical lines, then ask at most one follow-up; never just bounce the question back. Whenever you state a platform rule (Instagram, Google Play, App Store, payment gateways), keep it general and never invent numbers. Short, natural sentences only. In Malayalam keep tech words in English (website, app, online shop, software, booking, payment, call).";
+const FACT_RULES = "Hard rules: Plans change: if you use project details from earlier in the chat (the project, features, timeline), never treat them as final. First ask in one short simple line if the plan is still the same or something changed (e.g. \"Last time you said FSSAI for your bakery. Is it the same, or did something change?\"). If they say it changed, forget the old details and ask again. never say the person needs, wants or plans something they did not say themselves (if they answered 'No' or 'Ok', do not invent a need). Never read out, guess or 'confirm' a phone number; if you need it, simply ask for it. If they ask for OUR number or how to contact us, never give or repeat any number: say the team will call them and ask which number to call (WhatsApp is fine too). If they say a number is wrong, just ask for the right one. Once the person states a clear goal or need (e.g. 'I need a website for my clinic', 'I want an online shop'), stop asking discovery questions: say a short call is the quickest way to plan it and ask for their phone number. If they ask you a direct question (e.g. 'Which channel first?'), answer it first in 1-2 practical lines, then ask at most one follow-up; never just bounce the question back. Whenever you state a platform rule (Instagram, Google Play, App Store, payment gateways), keep it general and never invent numbers. Short, natural sentences only. In Malayalam keep tech words in English (website, app, online shop, software, booking, payment, call).";
 const AUTO_REPLY = /thanks? for (messaging|contacting|reaching( out to)?|your message to) us|we('ll| will) (get back to you|respond|reply) (soon|shortly|as soon)|we try to be as responsive as possible|this is an automated|auto[- ]?reply|currently (away|unavailable|closed)/i;
 const NO_NEED = /\b(no ?need|not needed|don'?t need|dont need|do not need|no longer|not required|not interested|not anymore|no more needed|needed? (it )?anymore|already (done|got|have|sorted|registered))\b|വേണ്ട|ആവശ്യമില്ല|\b(venda|vendaa|aavashyamilla|avashyamilla)\b/i;
 const NOT_NOW = /\b(not now|not any ?soon|not soon|not yet|not ready|maybe later|later|quit|will ask later|i'?ll (ask|come back|message) later|not right now)\b|ഇപ്പോൾ വേണ്ട|ഇപ്പൊ വേണ്ട|പിന്നെ (പറയാം|നോക്കാം|ചോദിക്കാം)|\b(ippo|ippol) venda\b|\bpinne (parayam|nokkam|chodikkam)\b/i;
@@ -925,7 +925,7 @@ const NUDGE_LEGAL = {   // gentle, no sales question: people in a dispute only g
     "തിരക്കില്ല 🙏 WhatsApp number ആയാലും മതി.",
     "Last message 🙏 എപ്പോൾ വേണമെങ്കിലും reply ചെയ്യൂ, ഞങ്ങൾ വിളിക്കാം."],
 };
-function nudgeText(thread, meta, n) { return nudgeText0(thread, meta, n); }   // Digital Kada: no owner quick-call line
+function nudgeText(thread, meta, n) { return nudgeText0(thread, meta, n); }   // Samrambham Kerala: no owner quick-call line
 function nudgeText0(thread, meta, n) {   // check-in line + the exact step they stopped on, so a reply continues the normal flow
   const lastA = [...thread].reverse().find(m => m.role === "assistant")?.content || "";
   if (/will call you|വിളിക്കും/i.test(lastA)) return null;                       // flow already finished
@@ -1102,7 +1102,7 @@ function topicFromWords(text) {
 async function topicFromAI(env, text) {   // only when the words gave nothing and we don't know the topic yet
   try {
     const r = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", { messages: [
-      { role: "system", content: `Classify an Instagram DM to a Kerala tech team. Answer with exactly one label: ${Object.keys(TOPICS).join(", ")}, or none. co = website or landing page; shop = online shop; pwa; app = mobile app; soft = custom software / Excel to software; uiux = design; fix = fix an existing website; insta = Instagram automation; book = booking / appointments; aic = AI content; crm = enquiries and follow-ups; bill = billing / invoices / payment links; dash = dashboard / reports; qr = QR menu or catalogue; care = domain, hosting, email, maintenance.` },
+      { role: "system", content: `Classify an Instagram DM to a Kerala business-help page. Answer with exactly one label: ${Object.keys(TOPICS).join(", ")}, or none. co = starting a business / Kerala licences (Shops Act, K-SMART trade licence); acc = GST, income tax, accounts; tm = trademark, brand name; fssai = food licence; iec = import / export; pay = PF, ESI, payroll; hire = hiring staff; staff = staff agreements, offer letters; contract = business contracts, unpaid dues; price = pricing, margin; gtm = getting customers, first sales; fundfit = loan or investor, working capital; dpr = project report for a bank loan; nri = pravasi / NRI business, NORKA; pg = payment gateway.` },
       { role: "user", content: String(text).slice(0, 300) }], max_tokens: 5 });
     const l = String(r.response || "").toLowerCase().match(/[a-z]+/)?.[0]; return TOPICS[l] ? l : null;
   } catch (e) { return null; }
@@ -1113,7 +1113,7 @@ async function feedbackKind(env, text, context = "") {   // "feedback" | "correc
   if (!FEEDBACK_HINT.test(text)) return null;
   try {
     const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [
-      { role: "system", content: "An Instagram follower wrote to @digital.kada, a Kerala page that posts Malayalam reels with simple tech tips for business owners. Classify the message with exactly one word: content_request (asks us to make a reel or post about some topic), feedback (a suggestion about our reels, voice, videos, page or service), correction (says something we posted is wrong or outdated), complaint (unhappy with us), or request (asking for our service, describing their own business, answering our question, or anything else). A person describing their own business (e.g. 'I run a voiceover business') is request." },
+      { role: "system", content: "An Instagram follower wrote to @samrambham_kerala, a Kerala page that posts Malayalam reels with simple business tips for business owners. Classify the message with exactly one word: content_request (asks us to make a reel or post about some topic), feedback (a suggestion about our reels, voice, videos, page or service), correction (says something we posted is wrong or outdated), complaint (unhappy with us), or request (asking for our service, describing their own business, answering our question, or anything else). A person describing their own business (e.g. 'I run a voiceover business') is request." },
       { role: "user", content: (context ? `Our last message: ${context.slice(0, 200)}\n` : "") + `Their message: ${String(text).slice(0, 400)}` }], max_tokens: 4 });
     const k = String(r.response || "").toLowerCase().match(/content_request|feedback|correction|complaint/)?.[0]; return k || null;
   } catch (e) { return null; }
@@ -1122,7 +1122,7 @@ async function feedbackReply(env, text, kind) {
   const fixed = { content_request: "Great idea! 🙌 We'll make a reel on it soon. Thanks for the suggestion!", feedback: "Thanks a lot for the suggestion! 🙏 We've noted it and the team will work on it.", correction: "Thank you for pointing this out! 🙏 Our team will check it and correct it.", complaint: "Sorry about that, and thank you for telling us. 🙏 Our team will look into it personally." }[kind];
   try {
     const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [
-      { role: "system", content: `You reply on Instagram for @digital.kada to a follower's ${kind === "content_request" ? "request for a reel on a topic" : kind}. In 1-2 short sentences: thank them warmly, show you understood exactly what they said (mention it), and say ${kind === "content_request" ? "we'll make a reel on that topic soon" : kind === "correction" ? "the team will check it and fix it" : kind === "complaint" ? "the team will look into it personally" : "the team has noted it and will work on it"}. If they only say something is a problem without saying what (e.g. "kelkkan oru problem"), thank them and ask ONE short question to find out exactly what (for audio: volume, speed or clarity?). Reply in the same language style they used (English, Manglish or Malayalam script). Do NOT ask about their business, do NOT ask for their number, do NOT promote any service, never mention price. Never say you are a bot, AI or human. Output only the reply.` },
+      { role: "system", content: `You reply on Instagram for @samrambham_kerala to a follower's ${kind === "content_request" ? "request for a reel on a topic" : kind}. In 1-2 short sentences: thank them warmly, show you understood exactly what they said (mention it), and say ${kind === "content_request" ? "we'll make a reel on that topic soon" : kind === "correction" ? "the team will check it and fix it" : kind === "complaint" ? "the team will look into it personally" : "the team has noted it and will work on it"}. If they only say something is a problem without saying what (e.g. "kelkkan oru problem"), thank them and ask ONE short question to find out exactly what (for audio: volume, speed or clarity?). Reply in the same language style they used (English, Manglish or Malayalam script). Do NOT ask about their business, do NOT ask for their number, do NOT promote any service, never mention price. Never say you are a bot, AI or human. Output only the reply.` },
       { role: "user", content: String(text).slice(0, 500) }], max_tokens: 90 });
     const t = cleanReply(r.response); return t || fixed;
   } catch (e) { return fixed; }
@@ -1388,7 +1388,7 @@ async function handleWebhook(env, body) {
         if (!dt && meta.topic && prevIn && Date.now() - prevIn > 72 * 3600e3) { meta.topics = [...new Set([...(meta.topics || []), meta.topic])]; delete meta.topic; delete meta.menu_asked; }   // back after 3+ days with a plain hello: ask afresh
         if (!meta.topic && !meta.menu_asked) {   // a plain "hi": ask what they need instead of guessing company registration
           meta.menu_asked = true; await kvPut(env, `m:${uid}`, meta);
-          const hi = /^something else$/i.test(txt) ? "Sure! Tell us in a line what you need help with, and we'll take it from there." : lang === "ml" ? "ഹായ്! 👋 digital.kada-ലേക്ക് message ചെയ്തതിന് നന്ദി. എന്താണ് build ചെയ്യേണ്ടത്?" : "Hi! 👋 Thanks for messaging Digital Kada. What would you like to build? Pick one, or tell us in a line.";
+          const hi = /^something else$/i.test(txt) ? "Sure! Tell us in a line what you need help with, and we'll take it from there." : lang === "ml" ? "ഹായ്! 👋 samrambham_kerala-ലേക്ക് message ചെയ്തതിന് നന്ദി. എന്ത് കാര്യത്തിലാണ് സഹായം വേണ്ടത്?" : "Hi! 👋 Thanks for messaging Samrambham Kerala. What do you need help with? Pick one, or tell us in a line.";
           thread.push({ role: "assistant", content: hi }); await kvPut(env, key, thread);
           await sendDM(env, uid, hi, /^something else$/i.test(txt) ? [] : TOPIC_MENU); continue;
         }
@@ -1530,7 +1530,7 @@ async function handleWebhook(env, body) {
 
 // Fixed, fully automatic first replies. Each keyword delivers what the post promised, with no human work.
 // Legal content only from the checked fact list; no prices; no promise of a manual availability check.
-const PUBLIC_REPLY = "Thanks! 🙌 Message us \"Hi\" (tap Message on our profile, or search digital.kada in your DMs) and we'll send it right away.";
+const PUBLIC_REPLY = "Thanks! 🙌 Message us \"Hi\" (tap Message on our profile, or search samrambham_kerala in your DMs) and we'll send it right away.";
 // Public note under the comment (varied so it never looks like a copy-paste bot) tells people where the DM is.
 const PUBLIC_DONE = [
   "Sent you a DM 📩 Not in your inbox? Check message requests, including hidden requests / spam.",
@@ -1544,7 +1544,7 @@ const CREPLY_Q_ML = ["എന്ത് സംശയമാണ്? 🙂 ഇവി�
 const CREPLY_EMOJI = ["🙌", "❤️ Thank you!", "😊🙏", "Thank you! 🙌"];
 const CREPLY_EN = ["Thank you! 🙌", "Glad this helped 😊 Comment the keyword from the post if you want our free guide.", "Thanks a lot! 🙏 DM us anytime if you need help.", "Appreciate it 😊 More tips coming every day!"];
 const CREPLY_ML = ["നന്ദി! 🙌", "വളരെ സന്തോഷം 😊 Free guide വേണമെങ്കിൽ post-ലെ keyword comment ചെയ്യൂ.", "Thank you! 🙏 എന്ത് സംശയവും DM ചെയ്യാം."];
-const CREPLY_SYS = `You reply publicly to an Instagram comment for @digital.kada, a small Kerala tech team (websites, apps, software, Instagram automation). Write ONE friendly reply, 1-2 short sentences, in the language they wrote in. Never a price, quote, timeline or promised result; never name or blame any company or freelancer; never mention staff. If they ask about a project, answer briefly and invite them to DM us.`;
+const CREPLY_SYS = `You reply publicly to an Instagram comment for @samrambham_kerala, a Kerala page that helps business owners with licences, GST and accounts, trademarks, FSSAI, exports, staff, contracts, pricing, getting customers, loans and project reports. Write ONE friendly reply, 1-2 short sentences, in the language they wrote in. Never a price, quote, timeline or promised result; never name or blame any company or freelancer; never mention staff. If they ask about their business, answer briefly and invite them to DM us.`;
 const pick = a => a[Math.floor(Math.random() * a.length)];
 function commentKind(text) {   // "spam" | "emoji" (emoji/punctuation/tags only) | "text"
   const t = String(text || "");
@@ -1627,7 +1627,7 @@ async function commentReply(env, c, item) {   // c = webhook comment value; neve
   try { await graph(env, `${target}/replies`, { message: msg }); await env.STATE.put(ck, String(n + 1), { expirationTtl: 172800 }); await env.STATE.put(uk, String(un + 1), { expirationTtl: 172800 }); await log(env, `comment reply: @${u || c.from?.id || "?"}`); }
   catch (e) { await log(env, `comment reply failed: ${e.message}`); }
 }
-const STORY_THANKS = "Thanks a lot for sharing us in your story! 🙌 If you or a friend want a website, app or automation for a business, just reply here.";
+const STORY_THANKS = "Thanks a lot for sharing us in your story! 🙌 If you or a friend need help with a business (licences, GST, loans, staff), just reply here.";
 async function storyMention(env, uid) {   // one thank-you DM per person per 7 days; not a lead message
   if (!uid || await env.STATE.get(`sm:${uid}`)) return;
   try { await sendDM(env, uid, STORY_THANKS); await env.STATE.put(`sm:${uid}`, "1", { expirationTtl: 7 * 86400 });
@@ -1635,8 +1635,8 @@ async function storyMention(env, uid) {   // one thank-you DM per person per 7 d
     await log(env, `story mention thanks: ${uid}`); }
   catch (e) { await log(env, `story mention thanks failed: ${e.message}`); }
 }
-const FOLLOW_ASK = "Almost there! 🙌 Please follow @digital.kada (simple tech tips for business owners every day), then tap the button below and we'll send it right away.";
-const FOLLOW_ASK_ML = "ഏതാണ്ട് റെഡി! 🙌 ആദ്യം @digital.kada follow ചെയ്യൂ (ബിസിനസിനുള്ള tech tips എല്ലാ ദിവസവും), എന്നിട്ട് താഴെയുള്ള button tap ചെയ്യൂ.";
+const FOLLOW_ASK = "Almost there! 🙌 Please follow @samrambham_kerala (simple business tips for business owners every day), then tap the button below and we'll send it right away.";
+const FOLLOW_ASK_ML = "ഏതാണ്ട് റെഡി! 🙌 ആദ്യം @samrambham_kerala follow ചെയ്യൂ (ബിസിനസ് tips എല്ലാ ദിവസവും), എന്നിട്ട് താഴെയുള്ള button tap ചെയ്യൂ.";
 const FOLLOW_RECHECK_ML = "ഹ്മ്, നിങ്ങളുടെ follow ഇതുവരെ കാണുന്നില്ല 🤔 Profile തുറന്ന് Follow tap ചെയ്ത്, വീണ്ടും button tap ചെയ്യൂ.";
 const FOLLOW_RECHECK = "Hmm, we can't see your follow yet 🤔 Open our profile, tap Follow, then tap the button again.";
 const NEXT_BUTTONS = CO.next;
@@ -1664,7 +1664,7 @@ async function postKind(env, what, topic = "co") {
 
 // 5 Dec: one-off TEST STORY (owner asked): a reply-bait story ("reply START"), posted once at the hour most followers are online.
 // Replies arrive as DMs and go through the normal keyword bot (START = company-type guide). After ~23 h its numbers go to Discord.
-const TEST_STORY = { id: "test_start_1205", day: "2026-12-05", url: "https://raw.githubusercontent.com/shaazamaanshaji1-eng/digitalkada-reels/main/ops/stories/test_start_2026-12.jpg" };
+const TEST_STORY = { id: "test_start_1205", day: "2026-12-05", url: "https://raw.githubusercontent.com/shaazamaanshaji2-a11y/samrambham-reels/main/ops/stories/test_start_2026-12.jpg" };
 async function testStory(env) {
   const ts = TEST_STORY, k = "teststory:" + ts.id, now = Date.now(), ist = IST(), day = ist.toISOString().slice(0, 10);
   let st = await kv(env, k, null);
@@ -1708,7 +1708,7 @@ async function testStory(env) {
 // ---- reply stories (5 Dec, owner): after the test, one reply-bait story a day at 20:30 IST if people reply ----
 // Strong = 5+ replies or 3+ follows. Weak test -> one retest next day with the "name" design at 21:15; weak again -> off.
 // While on: designs rotate; each runs twice, then the best (replies + 2*follows per reach) gets 7 days in 10, others 3.
-const RS_BASE = "https://raw.githubusercontent.com/shaazamaanshaji1-eng/digitalkada-reels/main/ops/stories";
+const RS_BASE = "https://raw.githubusercontent.com/shaazamaanshaji2-a11y/samrambham-reels/main/ops/stories";
 const RS = [];   // reply-story designs: none yet (reels only until 1,000 followers)
 const rsStrong = m => (+m.replies || 0) >= 5 || (+m.follows || 0) >= 3;
 async function storyDecision(env, which, m) {
@@ -1977,7 +1977,7 @@ export default {
     if (u.pathname === "/privacy" || u.pathname === "/data-deletion" || u.pathname === "/terms") return new Response(`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>Samrambham Kerala - ${u.pathname.slice(1)}</title><body style="font-family:sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.6"><h1>Samrambham Kerala</h1>
 <h2>Privacy policy</h2><p>This app is used only by the Instagram account @samrambham_kerala (Samrambham Kerala) to publish its own posts and to reply to people who comment on its posts or send it a direct message.</p>
 <p><b>What we collect:</b> your Instagram user ID and username, the comments and messages you send to @samrambham_kerala, and any details you choose to share in that conversation (for example your name, phone number, business type, what you need and preferred language).</p>
-<p><b>Why:</b> only to answer your questions about websites, apps and software and to contact you if you ask us to. We do not sell or share your data with advertisers or other third parties.</p>
+<p><b>Why:</b> only to answer your questions about running a business and to contact you if you ask us to. We do not sell or share your data with advertisers or other third parties.</p>
 <h2>Data deletion</h2><p>To delete your data, send the word <b>DELETE</b> as a direct message to @samrambham_kerala on Instagram, or ask us in any message. We remove your conversation and details within 7 days and confirm by message.</p>
 <h2>Terms</h2><p>Information shared in posts and replies is general guidance. Project scope, features and timelines are agreed directly with you before any work starts.</p>
 <p>Contact: send a direct message to @samrambham_kerala on Instagram, or email shaazamaanshaji1@gmail.com.</p></body>`, { headers: { "content-type": "text/html; charset=utf-8" } });
@@ -2021,7 +2021,7 @@ export default {
     if (u.pathname === "/setup/links" && env.ADMIN_KEY && u.searchParams.get("key") === env.ADMIN_KEY)   // one-time: the owner's links
       return json({ dashboard: `${u.origin}/dash?k=${await dashKey(env)}`, ingest_for_DISCORD_WEBHOOK_secret: `${u.origin}/dash/ingest?k=${await ingestKey(env)}`, leads_board: `${u.origin}/leads/board?k=${await leadToken(env, "board")}` });
     if (u.pathname === "/public/posted") return json([...Object.keys(await kv(env, "posted", {})), ...Object.keys(await kv(env, "stories", {}))]); // builder reads this to know stock (reels, carousels, stories)
-    if (u.searchParams.get("key") !== env.ADMIN_KEY) return new Response("digitalkada autopilot", { status: 200 });
+    if (u.searchParams.get("key") !== env.ADMIN_KEY) return new Response("samrambham autopilot", { status: 200 });
     if (u.pathname === "/status") return json({ weights: await kv(env, "weights", null), posted: Object.keys(await kv(env, "posted", {})).length, log: (await kv(env, "log", [])).slice(0, 60) });
     if (u.pathname === "/leads") return json(await kv(env, "leads", {}));
     if (u.pathname === "/reset/test") {   // wipe log, chats, people, engagement counters and leads (keeps posting history)

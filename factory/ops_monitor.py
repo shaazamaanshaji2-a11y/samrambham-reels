@@ -4,8 +4,8 @@ the GitHub API (GITHUB_TOKEN) for workflow failures, and the manifest for stock 
 """
 import os, json, time, datetime, urllib.request, collections
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-B = "https://digitalkada-autopilot.digitalkada.workers.dev"
-MAN = "https://shaazamaanshaji1-eng.github.io/digitalkada-reels/manifest.json"
+B = "https://samrambham-autopilot.samrambham.workers.dev"
+MAN = "https://shaazamaanshaji2-a11y.github.io/samrambham-reels/manifest.json"
 UA = {"User-Agent": "Mozilla/5.0 (rl-kerala-reels monitor)"}
 def get(url, hdr=None, data=None):
     req = urllib.request.Request(url, headers={**UA, **(hdr or {})}, data=data)
@@ -21,7 +21,7 @@ def past_values(label, n=8):
 
 def performance(posts, ts, now, notes, issues):
     """5 Dec, owner: daily goal tracking and safe automatic optimisation, free AIs only (no Claude).
-    Goal (Digital Kada, owner 13 Dec): at least 10 conversions (projects marked Closed on the lead page) a month; about 4 leads a day (150 a month), stretch 10 a day. Daily actions (all reversible): behind-target topics written first (bank/PRIORITY.json),
+    Goal (Samrambham Kerala, owner 13 Dec): at least 10 conversions (projects marked Closed on the lead page) a month; about 4 leads a day (150 a month), stretch 10 a day. Daily actions (all reversible): behind-target topics written first (bank/PRIORITY.json),
     writing lessons refreshed when reach or watch time drops, and a free-AI diagnosis with today's focus."""
     import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import weekly_review as W
@@ -83,7 +83,7 @@ def performance(posts, ts, now, notes, issues):
         pr = json.load(open(os.path.join(ROOT, "bank/PRIORITY.json")))
         try: les = open(os.path.join(ROOT, "bank/LESSONS.md")).read()[:800]
         except Exception: les = ""
-        q = ("Daily check of a faceless Instagram lead engine (Malayalam tech-tips reels for business owners: websites, apps, software, automation). Goal: at least 10 projects (conversions) a month, fed by about 120 leads a month. "
+        q = ("Daily check of a faceless Instagram lead engine (Malayalam business-tips reels for business owners: licences, GST and accounts, trademarks, FSSAI, exports, staff and payroll, contracts, pricing, getting customers, loans and project reports). Goal: at least 10 projects (conversions) a month, fed by about 120 leads a month. "
              "Numbers today:\n" + "\n".join(notes + out) + f"\n\nDaily history (one JSON row per day, oldest first; compare today with yesterday and the trend):\n{hist}\n\nTopic leads (30 d): {json.dumps(pr.get('leads', {}))}\n\nCurrent writing lessons:\n{les}\n\n"
              'Return JSON {"verdict": "on track" | "behind" | "off track", "why": one line that compares today with yesterday and the last days, "focus_topics": [up to 3 topic codes from the topic list that deserve extra scripts today], "today": one short line on what the system should focus on, "owner": one short line only if the owner must do something, else ""}. No prices, fees or promises.')
         o, prov, _ = ai_router.chat([{"role": "user", "content": q}], json_mode=True, max_tokens=800, temperature=0.2); o = o if isinstance(o, dict) else json.loads(o)
@@ -108,7 +108,7 @@ def main():
     last = [p for p in posts if now - ts(p) < day]
     kinds = collections.Counter(p.get("kind") for p in last)
     notes.append(f"Posts in the last 24 h: {len(last)} ({', '.join(f'{k} {v}' for k, v in kinds.most_common())})")
-    _age = (datetime.datetime.utcnow() - datetime.datetime(2026, 12, 14)).days   # Digital Kada ramp: 10 / 20 / 30 / up to 44 a day
+    _age = (datetime.datetime.utcnow() - datetime.datetime(2026, 12, 14)).days   # Samrambham Kerala ramp: 10 / 20 / 30 / up to 44 a day
     PER_DAY = 25 if _age < 3 else 44   # 13 Dec: faster ramp 25/50/limit (Instagram allows ~50 posts a day now)
     if _age >= 1 and len(last) < PER_DAY * 0.6: issues.append(f"only {len(last)} posts in the last 24 h (plan: {PER_DAY} a day)")
     judged = [p for p in posts if 2.5 * day < now - ts(p) < 5.5 * day and p.get("reach") is not None]

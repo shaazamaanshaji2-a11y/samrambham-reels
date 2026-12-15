@@ -12,7 +12,7 @@ import os, json, time, urllib.request, urllib.error, datetime
 PROVIDERS = {
     "gemini":     ("GEMINI_API_KEY", "https://generativelanguage.googleapis.com/v1beta/openai", "auto", {}),
     "groq":       ("GROQ_API_KEY", "https://api.groq.com/openai/v1", "auto", {}),
-    "openrouter": ("OPENROUTER_API_KEY", "https://openrouter.ai/api/v1", "auto:free", {"HTTP-Referer": "https://github.com/shaazamaanshaji1-eng/digitalkada-reels", "X-Title": "rl-kerala-reels"}),
+    "openrouter": ("OPENROUTER_API_KEY", "https://openrouter.ai/api/v1", "auto:free", {"HTTP-Referer": "https://github.com/shaazamaanshaji2-a11y/samrambham-reels", "X-Title": "rl-kerala-reels"}),
     "mistral":    ("MISTRAL_API_KEY", "https://api.mistral.ai/v1", "auto", {}),
     "nvidia":     ("NVIDIA_API_KEY", "https://integrate.api.nvidia.com/v1", "auto", {}),
     "cloudflare": ("CF_AI_TOKEN", "https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}/ai/v1", "@cf/meta/llama-3.3-70b-instruct-fp8-fast", {}),

@@ -57,7 +57,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          POSTED_URL: https://digitalkada-autopilot.digitalkada.workers.dev/public/posted
+          POSTED_URL: https://samrambham-autopilot.samrambham.workers.dev/public/posted
           STOCK_TARGET: ${{ inputs.stock_target || '220' }}
           CAROUSEL_TARGET: "140"
           POSTER_TARGET: "70"

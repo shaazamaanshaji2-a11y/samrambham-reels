@@ -1,1 +1,1 @@
-# NEWS_LOG.md (Digital Kada)
+# NEWS_LOG (Samrambham Kerala, started 15 Dec 2026)

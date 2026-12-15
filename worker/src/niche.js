@@ -1,320 +1,58 @@
-// Digital Kada niche data (owner-approved 13 Dec 2026). Everything account-specific lives here; index.js is the engine.
-// Rules: useful tech education for Malayali business owners anywhere (Kerala, Gulf/NRI, rest of India) so they ask us to build.
-// Never prices, quotes, packages, offers, discounts or "free" (the guides are free information, never free work); never promised
-// results (orders, sales, ranking, leads, followers); never client stories; never name or blame other companies/freelancers.
-// Not offered: WhatsApp automation, AI chatbots, lead-capture systems, Sheets/Apps Script automation, AI voice bots, Google
-// Business Profile, local SEO, social media management, ads. No owner quick-call number: the bot only collects the person's number.
+// Samrambham Kerala niche data (15 Dec 2026, owner: same subjects as Rejectionlist). index.js is the engine.
+// Useful education for Malayali business owners (Kerala, Gulf/NRI): licences, compliance, money, people, selling.
+// Never prices, fees, quotes, offers, discounts or "free"; never promised approvals, loans or results; never client stories.
+// Earning: the owner helps people himself or refers them to trusted partners. No owner quick-call number: the bot collects the person's number.
 
-export const BRAND = "digital.kada";
-export const BRAND_NAME = "Digital Kada";
-export const OWN_USERNAME = "digital.kada";
-export const SHORT_ABOUT = "a small tech team from Kerala that builds websites, online shops, PWAs, apps, custom software and Instagram automation for business owners";
+export const BRAND = "samrambham_kerala";
+export const BRAND_NAME = "Samrambham Kerala";
+export const OWN_USERNAME = "samrambham_kerala";
+export const SHORT_ABOUT = "a Kerala page that helps business owners with licences, GST and accounts, trademarks, FSSAI, exports, staff and payroll, contracts, pricing, getting customers, loans and project reports";
 
-const ASK_END = ["Could you share a phone number so we can call you and understand your project?",
+export const Q_END = ["Could you share a phone number so we can call you and understand your situation?",
   "Would you prefer the call in Malayalam or English, and what time suits you best? (If you live outside India, please mention the country.)",
   "Thank you! 🙏 We'll call you soon."];
-export const Q_END = ASK_END;
-const Q_PROJECT = ["What does your business do, and where is it?", "What do you want to build: a website, online shop, app, software or something else?",
-  "Do you have a website or app now, or is this new?", "When do you want it ready?"];
-const VARIES = "Cost, timeline, pages, features and results vary by project: never state them as fixed, never a price, quote, package, discount, offer or 'free', never promise results. Teach what DECIDES them and that we explain on a call.";
-const g = (opener, guide) => [opener, guide];
-const T = (label, noun, shift, about, facts, qs, next, kws) => ({ label, noun, shift, about, facts: facts + " " + VARIES, qs, next, kws });
 
-// "co" is the first topic (business websites). The engine uses "co" as its default topic.
-export const CO = T("WEBSITE", "your website", 0,
-  "helps business owners plan a website or landing page: what to decide first, who should own the domain and login, and what makes a site bring enquiries",
-  "A website is the business's own address online, working 24/7; domain and hosting are separate from the design; a good small-business site needs a clear 'what we do', contact/location, mobile-friendly layout, fast loading and an easy way to enquire. A landing page is one focused page for one campaign. The business should own the domain and the admin login.",
-  Q_PROJECT, ["Help me plan", "Website or landing page?", "What decides cost?"],
-  { WEBSITE: g("Want our guide on what to decide before building a website?", ""), LANDING: g("Want our landing page checklist?", "") });
-
+export const CO = {"label":"KERALA LICENCES","noun":"trade licence, Shops Act and professional tax","shift":0,"about":"gets Kerala local-body trade licences (K-SMART), Shops and Commercial Establishments Act registration and professional tax sorted for shops and small businesses","facts":"In Kerala a shop, office or other business place needs a licence from its local body (panchayat, municipality or corporation); municipal and corporation services now run on the K-SMART portal. Every shop and commercial establishment must register under the Kerala Shops and Commercial Establishments Act, whatever the number of workers (even none), online through the Labour Commissionerate portal within 60 days of starting, with a copy of the local-body licence attached; the registration is renewed every year. Professional tax was revised from 1 October 2024; it is collected by the local body, the employer deducts it from salaries and pays it, and the maximum is Rs 2,500 a year. GST or FSSAI does not replace the local-body licence. Local-body rules for home businesses were being changed in 2025: tell them to check the current rule with the team. Never state penalties or our fee. Never a price, fee, quote, package, discount, offer or 'free'; never promise approvals, loans, grants, results or timelines.","qs":["What kind of business is it, and where: a shop, office, home or rented building?","Is it inside a panchayat, municipality or corporation area?","Do you already have a local-body licence, GST or FSSAI (food licence)?","Do you have staff on salary?"],"next":["Check my case","Shop with no staff?","Professional tax?"],"kws":{"SHOPS":["Want the checklist of licences a Kerala shop or office needs?","Here you go! Kerala business place checklist:\n\n🏛 Local-body licence (panchayat / municipality; K-SMART in towns)\n📝 Shops and Commercial Establishments Act registration within 60 days of starting, even with no staff\n🔁 Renew the Shops Act registration every year\n💼 Professional tax if you have staff on salary (max Rs 2,500 a year)\n\nGST or FSSAI don't replace these. What kind of business is it?"],"KSMART":["Want to know how the K-SMART business licence works?","Here you go! Local-body licence in short:\n\n1. Apply to your local body; towns and cities use the K-SMART portal\n2. Keep building and ownership or rent papers ready\n3. Get this licence first: the Shops Act registration needs its copy\n4. Renew on time\n\nIs your business in a panchayat or a municipality?"]}};
 export const NEWT = {
-  shop: T("ONLINE SHOP", "your online shop", 3, "helps sellers start an online shop: products, UPI payments, delivery, and own site vs marketplace",
-    "An online shop needs product photos, stock, payment (UPI/cards through a payment gateway, which charges a fee per transaction and needs KYC), a delivery plan, a return policy and order notifications. Own site = own customers; marketplace = their traffic, their rules and commission.",
-    ["What do you sell, and how many products roughly?", "Do you sell online now (Instagram, WhatsApp, a marketplace)?", "Who will manage orders and delivery?", "When do you want to start?"],
-    ["Help me plan", "Own site or marketplace?", "Payments?"], { SHOP: g("Want our online shop starter guide?", "") }),
-  pwa: T("PWA", "your PWA", 6, "explains PWAs (websites that install like apps) and helps decide between a PWA and a native app",
-    "A PWA installs to the home screen from the browser, opens like an app, can work partly offline and send notifications (Android; iPhone supports install and, from iOS 16.4, web push for installed PWAs). No Play Store approval is needed and one build works on phone and computer. A native app may still be needed for heavy phone features.",
-    Q_PROJECT, ["Help me plan", "App or PWA?", "Works on iPhone?"], { PWA: g("Want our simple PWA guide?", "") }),
-  app: T("MOBILE APP", "your app", 9, "helps owners plan a mobile app: who will use it, store review, updates, and whether a PWA would do",
-    "Android apps go on Google Play (one-time developer registration), iPhone apps on the App Store (yearly Apple developer membership); both stores review apps. Apps need updates for new phone versions.",
-    Q_PROJECT, ["Help me plan", "Questions before an app", "App or PWA?"], { APP: g("Want our before-you-build-an-app checklist?", "") }),
-  soft: T("CUSTOM SOFTWARE", "your software", 12, "helps businesses move from Excel and paper to software built around how they work",
-    "Custom software / web apps are built around the business's own process (billing, stock, staff, jobs, orders). Start by writing the current process step by step, who uses it and which reports the owner needs. Ready-made tools are often enough for common needs; custom makes sense when the process is unique.",
-    ["What does your business do?", "What do you track today, and where (Excel, paper, an app)?", "How many people will use it?", "What's the biggest headache you want solved?"],
-    ["Help me plan", "Ready-made or custom?", "Where to start?"], { SOFTWARE: g("Want our custom software planning guide?", "") }),
-  uiux: T("UI/UX DESIGN", "your design", 15, "explains UI/UX design and why easy-to-use screens matter",
-    "UI is how screens look; UX is how easy it is to get the job done. Good UX: clear buttons, few steps, readable on small phones, works for older users. Designs are made and tested as clickable prototypes (e.g. Figma) before building, which is cheaper than changing code later.",
-    ["Is this for an app, a website or software?", "Is it new or a redesign?", "Who are your users?", "When do you need it?"],
-    ["Help me plan", "UI vs UX?", "Why a prototype?"], { DESIGN: g("Want our good design checklist?", "") }),
-  fix: T("WEBSITE FIX", "your website", 18, "helps owners check and fix an existing website: speed, mobile view, HTTPS, access and updates",
-    "Check speed on mobile data (Google PageSpeed Insights is a free check), mobile layout, HTTPS (the padlock), working contact buttons, correct details and backups. Old plugins/themes that are never updated are a common security risk. The business should own the domain and the admin login.",
-    ["What's your website address?", "What's going wrong (slow, broken on mobile, not updated, lost access)?", "Do you have the admin login and domain account?", "How soon do you need it fixed?"],
-    ["Check my site", "Lost access?", "Slow site?"], { FIX: g("Want our website health checklist?", "") }),
-  insta: T("INSTAGRAM AUTOMATION", "your Instagram automation", 21, "explains official Instagram automation: comment-to-DM, replies at night and daily reels",
-    "Instagram's official API (Meta) lets a professional account publish reels, reply to comments and reply to DMs automatically, e.g. 'comment a keyword, get a DM'. Automated DMs only go to people who messaged or commented first, within 24 hours of their last message. Unofficial follow/like bots break Instagram's rules and risk the account.",
-    ["What's your business and your Instagram handle?", "What do you want automated: replies, comment-to-DM, posting reels?", "Roughly how many DMs/comments do you get?", "When do you want to start?"],
-    ["Help me plan", "Is it safe?", "How does it work?"], { INSTA: g("Want our Instagram automation guide?", "") }),
-  book: T("BOOKING SYSTEM", "your booking system", 24, "helps clinics, salons, tuition centres and consultants take bookings online",
-    "Customers pick a free slot online, get a confirmation and a reminder; the business sees the day's bookings in one place. Decide slot length, staff calendars, cancellation rule and whether advance payment is taken.",
-    ["What's your business (clinic, salon, tuition...)?", "How do people book today?", "How many staff or rooms take bookings?", "When do you want it running?"],
-    ["Help me plan", "How it works", "Reminders?"], { BOOKING: g("Want our online booking guide?", "") }),
-  aic: T("AI CONTENT", "your AI content automation", 27, "explains AI content automation: ideas, captions and scheduling with rules the owner sets",
-    "AI can draft captions, scripts, post ideas and simple graphics, and a system can schedule and post them; a human sets the rules (what to say, what never to say) and checks quality. Without rules, content repeats or makes mistakes.",
-    ["What's your business?", "Where do you post now, and how often?", "What takes most of your time in content?", "When do you want to start?"],
-    ["Help me plan", "Is AI content safe?", "How much can be automated?"], { CONTENT: g("Want our AI content automation guide?", "") }),
-  crm: T("CRM", "your customer list system", 30, "helps businesses keep every enquiry and follow-up in one place",
-    "A CRM keeps every enquiry and customer with status (new, called, quoted, won, lost), follow-up dates and notes, so no lead is forgotten when staff change. Ready-made or a simple custom one.",
-    ["What's your business?", "Where do you keep enquiries now?", "How many people in sales?", "When do you want it?"],
-    ["Help me plan", "Ready-made or custom?", "What to track?"], { CRM: g("Want our customer list (CRM) guide?", "") }),
-  bill: T("BILLING", "your billing system", 33, "helps businesses send online invoices and payment links and track who has paid",
-    "Online invoices (with GST details where needed), UPI QR / payment links on WhatsApp or email, automatic receipts and a record of who paid. Payment gateways charge a fee per transaction and need business KYC.",
-    ["What's your business?", "How do you bill today?", "Roughly how many bills a month?", "When do you want it?"],
-    ["Help me plan", "Payment links?", "Who paid?"], { BILLING: g("Want our billing and payment link guide?", "") }),
-  dash: T("DASHBOARD", "your business dashboard", 36, "helps owners see daily business numbers on one phone screen, even from abroad",
-    "A dashboard shows the numbers the owner checks every day (sales, enquiries, stock, staff, branches), pulled automatically from where the data already lives, viewable on the phone from anywhere.",
-    ["What's your business, and how many branches?", "Where is your data now (billing software, Excel, an app)?", "Which numbers do you check daily?", "When do you want it?"],
-    ["Help me plan", "Which numbers?", "From abroad?"], { DASHBOARD: g("Want our business dashboard guide?", "") }),
-  qr: T("QR MENU", "your QR menu", 39, "helps restaurants and shops use QR menus and catalogues",
-    "A QR code on the table or counter opens the menu or product list on the customer's phone; items can be changed anytime without reprinting; it can link to ordering or WhatsApp.",
-    ["What's your business (restaurant, cafe, shop...)?", "How many items roughly?", "Do you want ordering from it, or just the menu?", "When do you want it?"],
-    ["Help me plan", "Ordering from QR?", "Change items?"], { MENU: g("Want our QR menu guide?", "") }),
-  care: T("DOMAIN & HOSTING", "your domain and hosting", 42, "explains domain, hosting, business email, backups and maintenance",
-    "The domain is the name (yourbusiness.com), hosting is where the site lives, business email uses your domain; all renew yearly or monthly. Keep the domain in the business's own name and email, note renewal dates, keep backups. Maintenance = updates, backups, fixes and small changes.",
-    ["What's your website address (if any)?", "What do you need: domain, hosting, business email or maintenance?", "Do you have access to your domain account?", "When do you need it?"],
-    ["Help me plan", "Business email?", "Renewals?"], { DOMAIN: g("Want our domain, hosting and email guide?", "") }),
+  acc: {"label":"MONTHLY COMPLIANCE","noun":"GST returns, accounts and ITR","shift":3,"about":"files GST returns, keeps accounts and files income-tax returns and TDS for small businesses and freelancers every month","facts":"GST returns are due even in months with no sales (nil returns). Since the July 2025 tax period, the GST portal blocks filing a return once 3 years have passed from its due date, so old gaps stay on record for good. From the July 2025 period, the sales figure GSTR-3B takes from GSTR-1 can't be edited in 3B; mistakes are fixed in GSTR-1A before filing 3B. GST rates were reset on 22 September 2025 (slabs of 5% and 18%, plus 40% for a few goods), so old invoice rates may now be wrong. The Income-tax Act, 2025 replaced the 1961 Act from 1 April 2026: 'Tax Year' replaces assessment year and previous year, and section numbers changed. A late income-tax return costs a fee of Rs 1,000 if income is up to Rs 5 lakh and Rs 5,000 above that. Freelancers and professionals may use presumptive taxation (50% of receipts treated as income) under the conditions in the Act. Always tell them to check this year's due dates with the team; never state a tax amount for them or our fee. Never a price, fee, quote, package, discount, offer or 'free'; never promise approvals, loans, grants, results or timelines.","qs":["Is your business GST-registered, and are your returns up to date?","Who keeps your accounts now: yourself, an accountant, or nobody yet?","Is it a proprietorship, LLP (limited liability partnership) or company, or are you a freelancer?","Any GST or income-tax notice you have received?"],"next":["Check my case","Missed returns?","Freelancer ITR?"],"kws":{"ITR":["Want our checklist so your GST and income-tax filings never slip?","Here you go! Monthly compliance in short:\n\n📅 GST returns every period, even with no sales (nil return)\n⛔ Since July 2025, GST returns older than 3 years can't be filed at all\n🔒 GSTR-3B sales figures now come locked from GSTR-1: fix mistakes in GSTR-1A first\n🧾 New Income-tax Act from 1 April 2026: 'Tax Year', new section numbers\n⏰ Late income-tax return: fee of Rs 1,000 or Rs 5,000\n\nAre your GST returns up to date?"],"ACCOUNTS":["Want to know what your monthly accounts should cover?","Here you go! Monthly accounts for a small business:\n\n1. Every sale and purchase bill recorded\n2. Bank statement matched with the books\n3. GST returns filed from the books, not guesses\n4. TDS deducted and paid where it applies\n5. Year-end: income-tax return from the same books\n\nWho keeps your accounts now?"]}},
+  tm: {"label":"TRADEMARK","noun":"trademark registration","shift":6,"about":"registers trademarks (brand names and logos) in India","facts":"A trademark application is filed with the Trade Marks Registry; once filed you may use the TM symbol, and the R symbol only after registration. There are 45 classes of goods and services and you file in the classes you trade in. After examination an objection may come, which must be answered within 30 days; after publication in the journal anyone can oppose within 4 months. A registered trademark lasts 10 years and can be renewed. Getting a company name approved does NOT protect the brand; only a trademark does. Never promise registration. Never a price, fee, quote, package, discount, offer or 'free'; never promise approvals, loans, grants, results or timelines.","qs":["What is the brand name or logo, and what does your business sell or do?","Is the business a proprietorship, partnership, LLP or company? Is it already using the brand?","Have you checked if anyone else uses a similar name?","How soon do you want to file?"],"next":["Check my case","Can I use TM now?","Name vs trademark?"],"kws":{"TRADEMARK":["Want our quick guide to protecting your brand name with a trademark?","Here you go! Trademark in short:\n\n™ You can use TM once you file; ® only after registration\n📂 45 classes: you file in the classes you sell in\n⏱ Objection replies within 30 days; anyone can oppose within 4 months of publication\n🔁 Valid 10 years, renewable\n⚠️ A company name approval does NOT protect your brand\n\nWhat is your brand name, and what do you sell?"],"BRAND":["Want the checklist to make sure nobody can copy your brand name?","Here you go! Protecting your brand:\n\n1. Search for similar marks before you print anything\n2. File a trademark in the right class (45 classes)\n3. Use ™ after filing, ® only after registration\n4. Renew every 10 years\n\nYour company or domain name alone does not stop someone else using the brand. What is your brand name?"]}},
+  fssai: {"label":"FSSAI","noun":"FSSAI food registration / licence","shift":9,"about":"gets FSSAI registration and licences for food businesses","facts":"Every food business needs FSSAI: since 1 April 2026, registration for turnover up to Rs 1.5 crore a year (including home bakers and small sellers), a state licence above Rs 1.5 crore up to Rs 50 crore, and a central licence above Rs 50 crore or for importers; some kinds of business need a licence whatever the turnover. The old Rs 12 lakh and Rs 20 crore limits no longer apply. The 14-digit FSSAI number must be printed on packaged food labels. Selling food without registration or licence can be punished with a penalty of up to Rs 5 lakh and imprisonment of up to 6 months. Registrations and licences issued on or after 1 April 2026 have perpetual validity (no renewal application; valid until suspended, cancelled or surrendered). For a licence issued before April 2026, never say renewal can be skipped: tell them to check its expiry on FoSCoS. In all cases the annual fee is still payable (it can be paid for several years in advance) and food safety rules continue. The annual return (Form D-1, on FoSCoS by 31 May) is filed only by licensed manufacturers (including repackers and relabellers), importers and manufacturer-exporters; retailers, distributors, transporters, storage and petty registration holders don't file it at present (FSSAI advisory 16 Apr 2024). Never promise approval. Never a price, fee, quote, package, discount, offer or 'free'; never promise approvals, loans, grants, results or timelines.","qs":["What food do you make or sell, and from where (home, shop, kitchen, online)?","Roughly what is your yearly turnover?","Do you sell packaged food, or sell through Swiggy, Zomato, Amazon or other states?","How soon do you need the FSSAI number?"],"next":["Check my case","Home bakers too?","Registration or licence?"],"kws":{"FSSAI":["Want our quick guide on which FSSAI registration your food business needs?","Here you go! Which FSSAI do you need?\n\n🥘 Registration: turnover up to Rs 1.5 crore a year (home bakers too)\n🏪 State licence: Rs 1.5 crore to Rs 50 crore\n🏭 Central licence: above Rs 50 crore, and importers\n📅 New limits since 1 April 2026; new licences need no renewal (annual fee continues). Older licence? Check its expiry on FoSCoS\n🏷 Print the 14-digit FSSAI number on packaged food\n⚠️ Selling without it: penalty up to Rs 5 lakh\n\nWhat food do you make or sell?"],"FOOD":["Want the checklist for selling food legally from home or a shop?","Here you go! Selling food legally:\n\n1. FSSAI registration (turnover up to Rs 1.5 crore) or licence\n2. FSSAI number on every packet\n3. Issued from April 2026: no renewal, but keep paying the annual fee (you can pay several years ahead). Older licence: check its expiry on FoSCoS\n4. Food delivery apps ask for the FSSAI number before listing you\n\nWhat food do you sell, and from home or a shop?"]}},
+  iec: {"label":"IEC (IMPORT-EXPORT)","noun":"IEC import-export registration","shift":12,"about":"gets the Import Export Code (IEC) from DGFT for businesses that import or export","facts":"IMPORT CLEARANCE (added 1 Dec from an anonymised call: a clothing brand got an IEC, imported fabric from China, and at arrival faced extra steps nobody had told her about, with delays and extra cost). The IEC is only the start. BEFORE ordering: find the correct HS code of the goods; work out the total landed cost: Basic Customs Duty (BCD) + Social Welfare Surcharge (10% of BCD) + IGST on (value + BCD + surcharge), plus any anti-dumping or safeguard duty notified for that product from that country (some Chinese textiles and yarns have them), plus freight, insurance, customs broker, port and transport charges; check whether a BIS Quality Control Order covers the product (some textile items such as certain polyester yarns are covered; the list changes often, so check at the time of ordering); be GST-registered to claim credit for the IGST paid at customs. Clearance: a Bill of Entry is filed on ICEGATE, usually through a licensed customs broker, by the end of the day before the ship or aircraft arrives (it may be filed up to 30 days in advance); late filing attracts per-day charges, and goods waiting at the port pile up storage and container charges. Keep the commercial invoice, packing list and bill of lading / airway bill matching each other. Goods packed for retail sale need Legal Metrology labels (importer's name and address, MRP and other details). Never state duty rates as fixed for a product (they depend on the HS code and current notifications); never promise clearance times or our fee. The IEC is a 10-digit code issued by DGFT, linked to the business PAN; it is needed to import or export goods, and customs and banks ask for it. One IEC covers the whole business (one PAN). It does not expire, but it must be updated online every year between April and June, otherwise it is deactivated. Exporters of services need it to claim export benefits. Import or export for personal use does not need it. Never promise approval or export incentives. For services: an IEC is needed only to take Foreign Trade Policy benefits (or for specified services), and under FTP 2023 it must be held on the date the service is rendered, so get it before billing foreign clients. The old SEIS incentive (up to 7% of net foreign earnings) was discontinued under FTP 2023; never promise a cash incentive or any benefit amount. Never a price, fee, quote, package, discount, offer or 'free'; never promise approvals, loans, grants, results or timelines.","qs":["What do you want to import or export, and to or from which country?","Is the business a proprietorship, partnership, LLP (limited liability partnership) or company? Does it have GST?","Is this your first shipment, or are you already trading?","How soon is the first shipment?"],"next":["Check my case","Do I need IEC?","Yearly update?"],"kws":{"IEC":["Want our quick guide to the Import Export Code (IEC)?","Here you go! IEC in short:\n\n🌍 10-digit code from DGFT, linked to your business PAN\n📦 Needed to import or export goods; customs and banks ask for it\n🔁 Never expires, but must be updated every year between April and June or it is deactivated\n🙋 Not needed for personal-use imports\n\nWhat do you want to import or export?"],"EXPORT":["Want the checklist before your first export order?","Here you go! Before your first export:\n\n1. IEC (Import Export Code) from DGFT\n2. GST registration for the business\n3. A current account that can receive foreign payments\n4. Update the IEC every April-June\n\nWhat do you want to export, and to which country?"]}},
+  pay: {"label":"PAYROLL & PF/ESI","noun":"payroll, EPF and ESIC","shift":15,"about":"runs payroll and EPF and ESIC registration and monthly returns for small employers, under the new Labour Codes","facts":"The four Labour Codes came into force on 21 November 2025. ESIC now applies to establishments with 10 or more employees across India (wage ceiling Rs 21,000 a month). EPF applies to establishments with 20 or more employees, and its wage ceiling was raised from Rs 15,000 to Rs 25,000 a month from 17 September 2026. Under the Codes, allowances above 50% of pay are added back to 'wages', which can bring more pay under PF, and appointment letters are required. Under PM Viksit Bharat Rozgar Yojana (from 1 August 2025), EPFO-registered employers can get up to Rs 3,000 a month (the amount depends on the new employee's wage slab) for each additional employee kept at least 6 months, for 2 years (4 years in manufacturing), subject to the scheme's conditions such as a minimum number of new hires. Never promise an incentive, never state our fee; disputes and inspections go to a labour-law professional. Never a price, fee, quote, package, discount, offer or 'free'; never promise approvals, loans, grants, results or timelines.","qs":["How many people work for you now, and how many will you hire this year?","Are you registered with EPF (provident fund) or ESIC (employees' state insurance) already?","Do your staff have appointment letters and salary slips?","Who handles salaries and deductions now?"],"next":["Check my case","When is ESIC needed?","Hiring incentive?"],"kws":{"ESIC":["Want the checklist for staff, PF and ESIC under the new Labour Codes?","Here you go! Employer checklist:\n\n👥 10+ employees: ESIC (wage ceiling Rs 21,000 a month)\n🏦 20+ employees: EPF (wage ceiling Rs 25,000 a month from 17 Sep 2026)\n📃 Appointment letters for every staff member\n🧮 Allowances above 50% of pay count as wages\n\nHow many people work for you?"],"PAYROLL":["Want to know what a clean monthly payroll includes?","Here you go! Monthly payroll:\n\n1. Salary slips with the right wage split\n2. PF and ESI deducted and paid on time\n3. Professional tax deducted where it applies\n4. Records kept for inspections\n\nTip: EPFO-registered employers may get up to Rs 3,000 a month per new hire for 2 years under PM-VBRY. Are you registered with EPF yet?"]}},
+  hire: {"label":"HIRING STAFF","noun":"hiring employees (job post to first day)","shift":18,"about":"helps businesses hire well and legally: writing the role, where to find people, interviews and work tests, reference and background checks with consent, offer and appointment letters, salary structure under the Labour Codes, fixed-term hiring, onboarding and probation","facts":"Write the role first: tasks, skills, hours, place, pay band and who they report to. Find people through referrals, job portals, LinkedIn, campus placement cells and local groups. Use the same questions for every candidate and a short practical task related to the job. Check references, and do background checks only with the candidate's written consent. Under the Labour Codes in force from 21 Nov 2025, every employee must get an appointment letter; allowances above 50% of pay are added back to 'wages'. The Code on Wages bars discrimination on gender in recruitment and wages for the same work. Fixed-term employment is allowed, with the same pay and benefits as permanent staff, and fixed-term employees get gratuity after one year. Crossing 10 employees brings ESIC and a POSH Internal Committee; 20 brings EPF. Register the shop or office under the state's Shops Act. Onboard in writing: role, probation, policies, laptop and account access. Never state our fee; disputes go to a labour-law professional. Never a price, fee, quote, package, discount, offer or 'free'; never promise approvals, loans, grants, results or timelines.","qs":["What role are you hiring for, and how many people?","Is it full-time, part-time, fixed-term, or a freelancer or consultant?","How many people work for you now?","Do you have an appointment letter and a salary structure ready?"],"next":["Talk to our team","What goes in an offer?","Fixed-term hiring?"],"kws":{"HIRING":["Want the checklist to hire your next employee the right way?","Here you go! Hiring checklist:\n\n📝 Write the role: tasks, skills, hours, pay band, reporting\n🔎 Find people: referrals, job portals, LinkedIn, campus, local groups\n🎯 Same questions for everyone + a short job-related task\n✅ References; background checks only with written consent\n📄 Appointment letter for every employee (Labour Codes)\n🚀 Written onboarding and probation\n\nWhich role are you hiring for?"],"INTERVIEW":["Want to know how to interview so you pick the right person?","Here you go! Better interviews:\n\n1. Decide what 'good' looks like before you meet anyone\n2. Ask everyone the same questions\n3. Ask what they DID, not what they would do\n4. A short practical task related to the job\n5. Check references\n6. No questions or choices based on gender, religion or marital status\n\nHow many candidates are you interviewing?"]}},
+  staff: {"label":"STAFF AGREEMENTS","noun":"staff agreements (appointment letters, employment and consultant agreements)","shift":21,"about":"prepares staff agreements for businesses and startups: appointment letters, employment agreements, consultant and intern agreements, with clear pay, probation, notice, confidentiality and IP terms that work under Indian law","facts":"Under the Labour Codes in force from 21 Nov 2025, employers must give employees appointment letters. A good staff agreement covers: role and reporting, pay and what counts as wages (allowances above 50% of pay are added back for wage calculations), working hours and leave, probation, notice period on both sides, confidentiality, assignment of all work and IP created on the job to the company, return of laptops, data and accounts on exit, non-solicitation of clients and staff during employment, and how disputes are handled. Consultants and freelancers need a separate consultant agreement (not an appointment letter) with scope, payment and IP assignment. Post-employment non-compete clauses are generally void under Section 27 of the Indian Contract Act (Delhi High Court, Varun Tyagi v. Daffodil Software, 2025, also set aside a post-employment non-solicit), so protect the business through confidentiality, IP assignment and restrictions during employment instead. Training bonds or 'pay us if you leave' clauses are not automatically enforceable for the full figure; under Section 74 courts allow only reasonable compensation, for example actual training costs. Agreements should be properly stamped. Shops and Establishments registration and PF / ESI rules apply separately. NEVER promise that a clause will be enforced, never state a stamp duty amount, salary figure or our price or fee; disputes go to a labour-law professional. Never a price, fee, quote, package, discount, offer or 'free'; never promise approvals, loans, grants, results or timelines.","qs":["How many staff do you have, and are they employees, consultants, interns or freelancers?","Do they have appointment letters or signed agreements today?","What worries you most: notice period, confidentiality, someone leaving with clients or code, probation, or a training bond?","Is someone joining or leaving soon?"],"next":["Check my case","What goes in it?","Is non-compete valid?"],"kws":{"STAFF":["Want the checklist of what every staff appointment letter should have?","Here you go! Every appointment letter / staff agreement:\n\n👤 Role and who they report to\n💰 Pay, and what counts as wages\n⏳ Probation and notice period (both sides)\n🔒 Confidentiality\n©️ Work and IP created on the job belong to the company\n💻 Return of laptop, data and accounts on exit\n🤝 No poaching clients or staff while employed\n\nAppointment letters are required under the Labour Codes. How many staff do you have?"],"OFFERLETTER":["Want to know which staff agreement clauses don't hold up in India (and what to use instead)?","Here you go! Clauses that often fail:\n\n🚫 'Can't join a competitor for 2 years after leaving': generally void\n🚫 'Pay ₹X if you leave early': only reasonable compensation\n🚫 No IP clause: the code may not clearly be yours\n\nUse instead:\n✅ Strong confidentiality\n✅ IP assignment to the company\n✅ Restrictions during employment\n\nIs someone joining or leaving soon?"]}},
+  contract: {"label":"BUSINESS CONTRACTS","noun":"business contracts (client, vendor, service and employment agreements)","shift":24,"about":"drafts and reviews business contracts: client and service agreements, vendor and supplier agreements, employment and consultant agreements, and properly stamped agreements that hold up when there's a dispute","facts":"Key business contracts: client or service agreements, vendor and supplier agreements, employment and consultant agreements, rent or lease agreements, and distributor or franchise agreements. A good contract covers: the parties, scope of work or goods, price and payment terms, delivery and timelines, who owns the work (IP), confidentiality, liability limits, termination, and how disputes are resolved. In Kerala, agreements are governed by the Kerala Stamp Act, 1959: an agreement that is not properly stamped can be refused as evidence until the deficit duty and a penalty are paid; e-stamping is available. Some documents (such as leases above a certain term) must also be registered. Messages and emails can help prove a deal but a signed written contract is far stronger. Investors check key customer and vendor contracts during due diligence. NEVER promise the outcome of a dispute or recovery of money, never give a stamp duty amount unless it's from the official schedule, and never state a price or fee. Never a price, fee, quote, package, discount, offer or 'free'; never promise approvals, loans, grants, results or timelines.","qs":["Which contract do you need: with a client, a vendor or supplier, an employee or consultant, or something else?","Is this a new deal, or a dispute about an existing one?","Is there anything written already (a quote, emails, WhatsApp messages, a draft)?","When does it need to be signed?"],"next":["Check my case","What should it include?","Is WhatsApp enough?"],"kws":{"CONTRACT":["Want the checklist of what every business contract must include?","Here you go! Every business contract should cover:\n\n👥 Who the parties are\n📋 Exactly what's delivered (scope)\n💰 Price and payment terms\n📅 Delivery and timelines\n©️ Who owns the work (IP)\n🔒 Confidentiality\n🚪 Termination and how disputes are settled\n\nAnd it must be properly stamped. Is it with a client or a vendor?"],"VENDOR":["Want to know what to check before signing with a vendor or supplier?","Here you go! Before signing with a vendor:\n\n1. Exact specs, quantity and quality standard\n2. Delivery dates and what happens if they're late\n3. Payment terms tied to delivery\n4. Who bears defects and returns\n5. Termination and dispute terms\n6. Properly stamped and signed\n\nWhat are you buying from them?"]}},
+  price: {"label":"PRICING","noun":"pricing your product or service","shift":27,"about":"helps founders and small businesses set prices that cover every cost and leave a real margin: cost-plus vs value-based pricing, margin vs markup, GST and MRP rules, discounts, and pricing for shops and distributors (we never quote our own fees)","facts":"Know every cost first: materials or stock, your time, rent and bills, packing and delivery, payment gateway and marketplace charges, returns, and GST. Cost-plus pricing adds a margin to cost; value-based pricing starts from what the result is worth to the customer; competitor prices are a check, not the answer. Margin is profit as a share of the selling price; markup is profit as a share of cost (a 50% markup is only about a 33% margin). Say clearly whether a price includes GST; registered businesses charge GST on top or include it, but the invoice must show it. Packaged goods sold in shops must show the MRP, inclusive of all taxes, and must not be sold above the MRP (Legal Metrology rules). Shops and distributors need their own margin, so work back from the shelf MRP. Discounts must stay above cost; a discount on a thin margin can mean selling at a loss. Raise prices with notice to existing customers and a reason. Never state what OUR services cost; never quote prices for the person's business as fact (give the method). Never a price, fee, quote, package, discount, offer or 'free'; never promise approvals, loans, grants, results or timelines.","qs":["What do you sell, and to whom: consumers, businesses, or both?","How do you set your price now: costs plus a margin, what competitors charge, or a guess?","Do you know your full cost per unit or per project, including GST and platform charges?","Are you selling through shops, distributors or marketplaces as well?"],"next":["Talk to our team","Margin vs markup?","How to raise prices?"],"kws":{"PRICING":["Want the checklist to set a price that actually leaves profit?","Here you go! Pricing in short:\n\n🧾 Count EVERY cost: stock, your time, rent, delivery, platform and gateway charges, GST\n➕ Cost-plus: cost + margin\n💎 Value-based: what the result is worth to the customer\n👀 Competitor prices: a check, not the answer\n🏷 Packaged goods: MRP includes all taxes, never sell above it\n\nWhat do you sell, and how do you price it now?"],"MARGIN":["Want to know the difference between margin and markup (and why it matters)?","Here you go! Margin vs markup:\n\n📈 Markup = profit as a share of COST\n💰 Margin = profit as a share of the SELLING price\n⚠️ A 50% markup is only about a 33% margin\n🏪 Shops and distributors need their own margin: work back from the MRP\n🏷 Discounts must stay above cost\n\nDo you know your margin per sale?"]}},
+  gtm: {"label":"GO-TO-MARKET","noun":"go-to-market plans and getting your first customers","shift":30,"about":"helps founders and small businesses plan how they will reach and win their first customers: who the first customer is, which one channel to test first, pricing and margins, founder-led first sales, and the go-to-market (GTM) part of pitch decks and project reports","facts":"A go-to-market (GTM) plan says: who exactly the first customer is (one niche, one city or one type of business), the one problem you solve for them, where they already spend time and how they buy, and ONE main channel to test first (WhatsApp and Instagram, a Google Business Profile for local search, referrals, direct calls to businesses, distributors or retailers, online marketplaces). Price from the value to the customer and your margin, and test it; distributors and shops need a margin of their own, so work back from the shelf price. Track what it costs to win each customer against what that customer brings over time (repeat orders) and stop channels that don't pay back. First sales are usually founder-led: the founder sells, learns the objections, then writes the sales script. Launch small, in one place, before spending on ads everywhere. Investors and banks expect a GTM plan in pitch decks and project reports. Never promise sales, customers, leads or results; never state our fee. Never a price, fee, quote, package, discount, offer or 'free'; never promise approvals, loans, grants, results or timelines.","qs":["What are you selling, and who exactly is your first customer?","Have you made any sales yet? Roughly how many customers so far?","Which channel are you trying now: Instagram/WhatsApp, shops or distributors, direct to businesses, or online marketplaces?","Is this for your own launch, or for a pitch deck or project report?"],"next":["Talk to our team","Which channel first?","Pricing and margins?"],"kws":{"GTM":["Want the checklist for a go-to-market plan that gets your first customers?","Here you go! Go-to-market (GTM) plan in short:\n\n🎯 One first customer: one niche, one place\n📍 Where they already are, and how they buy\n📣 ONE channel to test first, not ten\n💰 Price from value and margin (shops and distributors need theirs too)\n📊 Cost to win a customer vs what they bring over time\n\nWhat are you selling, and to whom first?"],"FIRSTSALE":["Want to know the mistakes that delay the first sale?","Here you go! First-sale mistakes:\n\n1. Selling to 'everyone' instead of one clear customer\n2. Spending on ads before the founder has sold by hand\n3. Trying every channel at once\n4. No margin left for distributors or shops\n5. Not tracking what each customer costs to win\n\nHave you made your first sales yet?"]}},
+  fundfit: {"label":"LOAN OR INVESTOR","noun":"choosing between a loan and an investor (equity) for a business","shift":33,"about":"helps business owners decide whether a loan, a working-capital limit, a scheme or an equity investor fits their need, works out what each really costs, and prepares the project report and papers for the route they choose","facts":"Equity means giving a share of the business, and of every future profit, for as long as the investor holds it; a loan is repaid with interest and then it's over. For a steady, profitable business that needs money for stock, fit-out or expansion, a loan or working-capital limit (cash credit, overdraft) is often cheaper than giving equity, even if the interest rate looks high; compare the interest with the share of profit you would give away. Equity investors usually look for businesses that can grow many times and give them an exit; a single well-run shop may suit loans better. Collateral-free loans: under the CGTMSE credit guarantee scheme (Ministry of MSME and SIDBI), member banks and lenders give eligible micro and small enterprises loans without collateral or third-party guarantee; the guarantee ceiling was raised from 5 crore to 10 crore from 1 April 2025; approval is the bank's decision. Buying stock on credit has a hidden cost: suppliers' credit prices or lost cash discounts can cost more than a working-capital loan; work it out before choosing. A partnership firm has no shares: an investor would have to join as a partner (sharing liability under the partnership) or the business must first become an LLP or private limited company; every partner's consent matters. Schemes: PMEGP is mainly for setting up new units; check eligibility before planning expansion on it; returnee schemes such as NORKA's have their own rules. Importing stock directly (for example from China) needs an IEC and brings customs duty and product rules. A project report prepared properly is reused for banks, schemes and investors. NEVER promise a loan, sanction, subsidy, interest rate or investor, never state a rate or amount unless official, and never state a price or fee. Never a price, fee, quote, package, discount, offer or 'free'; never promise approvals, loans, grants, results or timelines.","qs":["What is the money for: stock, fit-out, expansion, a new branch, clearing credit, or something else?","How long has the business been running, and is it a proprietorship, partnership, LLP or company?","Is it Udyam-registered (the free MSME registration for small businesses), and do you already have any business loans?","Have you been offered an investor, a loan or a scheme already?"],"next":["Check my case","Loan or investor?","Working capital options?"],"kws":{"FUNDFIT":["Want the checklist to decide between a loan and an investor for your business?","Here you go! Loan or investor?\n\n💰 Loan: repay with interest, then it's over\n🤝 Investor: gives money for a share of every future profit\n📈 Steady profitable business → a loan often costs less\n🚀 Business that can grow many times → investors may fit\n🏦 CGTMSE: collateral-free loans for eligible micro and small businesses\n🧾 Partnership firm? It has no shares to give\n\nWhat do you need the money for?"],"WORKINGCAP":["Want to know the hidden cost of buying stock on credit, and the cheaper options?","Here you go! Stock on credit:\n\n1. Credit prices and lost cash discounts are a real cost\n2. Work out that cost per year in %\n3. Compare it with a working-capital loan or overdraft\n4. Udyam registration helps with bank and scheme routes\n5. A good project report makes the bank's job easier\n\nHow much stock do you buy on credit each month?"]}},
+  dpr: {"label":"PROJECT REPORT","noun":"project report (DPR) for a bank loan or scheme","shift":36,"about":"prepares project reports (DPRs) for bank loans and government schemes such as PMEGP and Mudra: the business plan, project cost, how it will be funded, projections and the repayment picture, in the format the bank or scheme asks for","facts":"A project report (often called a DPR, detailed project report) brings the proposal together for a bank or scheme: about the promoter, the business and market, project cost (machinery, setup, working capital), means of finance (own contribution and loan), projected sales, costs and profit for the coming years, and whether the business can repay the loan (banks often look at the debt service coverage ratio, DSCR). There is no single RBI format for every loan: the lender's or scheme's checklist and template come first. PMEGP applications need a project report; banks may also ask for CMA data for working-capital or larger loans, usually prepared or certified by a CA. Numbers must be realistic and match across the report; inflated sales projections are a common reason for questions or rejection. NEVER promise a loan, a sanction, a subsidy or a timeline, and never state a price or fee. Never a price, fee, quote, package, discount, offer or 'free'; never promise approvals, loans, grants, results or timelines.","qs":["What is the project report for: a bank term loan, working capital, a scheme loan (PMEGP subsidy loan, Mudra small-business loan, NORKA loan for returned expats) or something else?","What is the business, and is it new or already running?","Roughly what will the project cost cover: machinery, shop setup, stock, working capital?","Has a bank or officer already asked for the report, and by when?"],"next":["Check my case","What goes in a DPR?","Which loan scheme?"],"kws":{"PROJECTREPORT":["Want the checklist of what a bank project report must have?","Here you go! What a project report (DPR) usually covers:\n\n👤 About you and the business\n🏭 Project cost: machinery, setup, working capital\n💰 Means of finance: your share + loan\n📈 Sales, costs and profit for the next few years\n🏦 Can it repay? (banks check DSCR)\n\nThe bank's or scheme's own format comes first. Which loan is it for?"],"DPR":["Want to know the mistakes that get project reports questioned by the bank?","Here you go! Common project report mistakes:\n\n1. Sales projections far above what the market supports\n2. Numbers that don't match between sections\n3. Working capital left out\n4. Not using the bank's or scheme's format\n5. No clear repayment picture\n\nIs this for a new business or an existing one?"]}},
+  nri: {"label":"PRAVASI FOUNDER","noun":"pravasi business loans and NRI filings","shift":39,"about":"helps Gulf returnees and NRI founders with bank-ready project reports for NORKA NDPREM, Mudra and PMEGP loans, and with RBI (FEMA) filings when NRIs invest in a company","facts":"NORKA Roots' NDPREM scheme: bank loans of Rs 1 lakh to Rs 30 lakh for Keralites who have returned home for good after working abroad for at least 2 years, with a 15% capital subsidy (up to Rs 3 lakh) and, for those who repay on time, a 3% interest subsidy for the first 4 years, through partner banks; exact subsidy release rules are set by NORKA and the bank, so tell them to check with the team. Mudra: the Rs 20 lakh Tarun Plus level is only for borrowers who have repaid an earlier Tarun loan. PMEGP loans are decided by banks, and a strong project report matters. When a company issues shares to a non-resident (NRI), it must report form FC-GPR to RBI within 30 days of allotment; a share transfer with a non-resident is reported in FC-TRS within 60 days; companies with foreign investment file the annual FLA return by 15 July. The bank decides every loan: never promise a sanction or subsidy, never state our fee. Never a price, fee, quote, package, discount, offer or 'free'; never promise approvals, loans, grants, results or timelines.","qs":["Have you worked abroad, and for how long? Are you back in Kerala now?","What business do you want to start or grow?","Roughly how much funding do you need, and how much can you put in yourself?","Is any NRI (someone living abroad) putting money into a company as shares?"],"next":["Check my case","Am I eligible?","NRI investing?"],"kws":{"PRAVASI":["Want the checklist for a returnee business loan with NORKA support?","Here you go! NORKA NDPREM in short:\n\n✈️ For Keralites back home for good after at least 2 years abroad\n🏦 Bank loans from Rs 1 lakh to Rs 30 lakh through partner banks\n💰 15% capital subsidy (up to Rs 3 lakh), plus 3% interest subsidy for the first 4 years if you repay on time\n📄 A strong project report decides a lot\n\nThe bank decides the loan. How long did you work abroad?"],"NORKA":["Want to know what banks look for in a returnee's project report?","Here you go! A bank-ready project report has:\n\n1. What you will sell and to whom\n2. Cost of the project and how much you put in\n3. Monthly sales and expense estimates\n4. How the loan is repaid\n5. Your experience, including what you did abroad\n\nWhat business are you planning?"]}},
+  pg: {"label":"PAYMENT GATEWAY","noun":"payment gateway setup","shift":42,"about":"helps businesses get the documents and registrations ready so a payment gateway can be activated","facts":"Every online payment gateway in India must run KYC on the business before it can accept live payments (RBI rules). The documents depend on the business type: a proprietor gives their identity and address proof, a business proof and bank details; a private limited company gives its PAN, incorporation record (CIN), MOA and AOA (asked since January 2026 by major gateways), a board resolution or authorisation, owner (UBO) details for holders above 10% and the signatory's KYC. The settlement bank account should be in the business's name, and the name must match across PAN, bank and registration, or activation gets delayed or rejected. Website policy pages are no longer required at onboarding by some major gateways, but website or app details are commonly asked. Never name a gateway's fees, never promise activation. Never a price, fee, quote, package, discount, offer or 'free'; never promise approvals, loans, grants, results or timelines.","qs":["What do you sell, and where do customers pay you now (website, app, Instagram, WhatsApp)?","Is the business a proprietorship, partnership, LLP or private limited company, or not registered yet?","Is your bank account in the business's name?","How soon do you want to start taking online payments?"],"next":["Check my case","Documents needed?","Proprietor or company?"],"kws":{"GATEWAY":["Want our checklist to get a payment gateway activated without rejections?","Here you go! Payment gateway checklist:\n\n🪪 KYC is compulsory for every business\n📄 Documents depend on business type: proprietor ID + business proof, or company PAN, CIN, MOA and AOA\n🏦 Bank account in the business's name\n🔤 Same business name on PAN, bank and registration (mismatches get rejected)\n🌐 Keep your website or app details ready\n\nWhat do you sell, and where do customers pay you now?"],"PAYMENT":["Want to know what your business needs before it can take online payments?","Here you go! Before taking online payments:\n\n1. Decide the business type (proprietor, LLP or company)\n2. Get the registration and PAN in the business name\n3. Open a bank account in that name\n4. Keep KYC documents and website or app details ready\n\nIs your business registered yet?"]}},
 };
 
-export const REEL_SHARE = { co: 0.12, shop: 0.09, insta: 0.09, pwa: 0.06, app: 0.07, soft: 0.07, uiux: 0.06, fix: 0.07,
-  book: 0.07, aic: 0.05, crm: 0.05, bill: 0.05, dash: 0.04, qr: 0.05, care: 0.06 };   // = factory/topics.py SHARE, sum 1.0
-
+export const REEL_SHARE = {"co":0.09,"acc":0.08,"tm":0.07,"fssai":0.07,"iec":0.06,"pay":0.06,"hire":0.07,"staff":0.06,"contract":0.07,"price":0.08,"gtm":0.08,"fundfit":0.07,"dpr":0.05,"nri":0.05,"pg":0.04};   // = factory/topics.py SHARE, sum 1.0
 export const SOURCES = {};
-
 export const TOPIC_WORDS = [
-  ["insta", /instagram|insta\b|reels?|comment\s*to\s*dm|auto\s*-?\s*(reply|dm)|ഇൻസ്റ്റ/i],
-  ["pwa", /\bpwa\b|progressive\s*web/i],
-  ["app", /\bapp\b|android|ios|iphone|play\s*store|app\s*store|ആപ്പ്/i],
-  ["shop", /online\s*shop|e-?\s*commerce|online\s*store|sell\s*online|ഷോപ്പ്/i],
-  ["book", /booking|appointment|slot|reservation|ബുക്കിംഗ്/i],
-  ["aic", /ai\s*content|content\s*automation|captions?|posts?\s*daily|ai\s*post/i],
-  ["crm", /\bcrm\b|follow\s*-?\s*up|leads?\s*(list|track)|enquir(y|ies)\s*(list|track)/i],
-  ["bill", /billing|invoice|payment\s*link|upi|gst\s*bill|receipt/i],
-  ["dash", /dashboard|reports?|analytics|branches/i],
-  ["qr", /qr|menu\s*card|digital\s*menu|catalogue|catalog/i],
-  ["care", /domain|hosting|business\s*email|renew|backup|maintenance|ഡൊമെയ്ൻ/i],
-  ["uiux", /ui|ux|design|figma|prototype|redesign/i],
-  ["fix", /slow|broken|not\s*working|hack|fix|https|padlock|lost\s*(access|login)/i],
-  ["soft", /software|excel|custom|erp|inventory|stock|web\s*app|സോഫ്റ്റ്‌വെയർ/i],
-  ["co", /website|landing\s*page|site|വെബ്സൈറ്റ്/i],
+  ["fssai", /fssai|food\s*(licen|registr)|home\s*bak|cloud\s*kitchen/i],
+  ["tm", /trade\s*mark|brand\s*name|copy(ing)?\s*(my|our)\s*(name|brand)/i],
+  ["iec", /\biec\b|export|import|customs/i],
+  ["pay", /\bpf\b|epf|esi|esic|payroll|salary/i],
+  ["hire", /hir(e|ing)|interview|recruit|job\s*post/i],
+  ["staff", /appointment\s*letter|offer\s*letter|staff\s*agreement|non-?compete|training\s*bond/i],
+  ["contract", /contract|agreement|vendor|mou|unpaid|dues/i],
+  ["price", /pric(e|ing)|margin|markup|discount/i],
+  ["gtm", /customers?|first\s*sale|marketing|distributor|launch/i],
+  ["fundfit", /investor|equity|working\s*capital|cgtmse|collateral/i],
+  ["dpr", /project\s*report|\bdpr\b|pmegp|mudra|bank\s*loan/i],
+  ["nri", /pravasi|norka|nri|gulf|returnee/i],
+  ["pg", /payment\s*gateway|razorpay|upi\s*link|gateway/i],
+  ["acc", /\bgst\b|itr|income\s*tax|return|accounts?|tds/i],
+  ["co", /licen[cs]e|shops?\s*act|k-?smart|trade\s*licen|professional\s*tax|start\s*a\s*business/i],
 ];
-export const TOPIC_MENU = ["Website", "Online shop", "Instagram automation", "App / PWA", "Custom software", "UI/UX design", "Fix my website", "Booking system", "AI content", "CRM", "Billing & payments", "Dashboard", "QR menu"];   // max 13 quick replies; domain & hosting still reached by typing
-export const TOPIC_MENU_MAP = { website: "co", "online shop": "shop", "instagram automation": "insta", "app / pwa": "pwa", "custom software": "soft", "ui/ux design": "uiux", "fix my website": "fix", "booking system": "book", "ai content": "aic", crm: "crm", "billing & payments": "bill", dashboard: "dash", "qr menu": "qr", "domain & hosting": "care", "mobile app": "app" };
-export const TOPIC_LIST = "business websites and landing pages, online shops, PWAs and mobile apps, custom software, UI/UX design, fixing old or slow websites, Instagram automation, booking systems, AI content automation, CRM, billing and payment links, dashboards, QR menus, and domain/hosting/email";
-
-export const KW_ML = [[/വെബ്\s*സൈറ്റ്/, "WEBSITE"], [/ഷോപ്പ്/, "SHOP"], [/ആപ്പ്/, "APP"], [/സോഫ്റ്റ്\s*‌?വെയർ/, "SOFTWARE"],
-  [/ഡിസൈൻ/, "DESIGN"], [/ഇൻസ്റ്റ/, "INSTA"], [/ബുക്കിംഗ്/, "BOOKING"], [/കണ്ടന്റ്/, "CONTENT"], [/ബില്ലിംഗ്/, "BILLING"],
-  [/ഡാഷ്\s*ബോർഡ്/, "DASHBOARD"], [/മെനു/, "MENU"], [/ഡൊമെയ്ൻ/, "DOMAIN"], [/ലാൻഡിംഗ്/, "LANDING"],
-  [/web\s*-?\s*site/i, "WEBSITE"], [/dash\s*-?\s*board/i, "DASHBOARD"]];
-export const KW_NOFUZZ = new Set(["APP", "PWA", "CRM", "FIX", "MENU", "SHOP"]);
-export const KW_UPPER_IN_LONG = new Set(["WEBSITE", "LANDING", "SHOP", "PWA", "APP", "SOFTWARE", "DESIGN", "FIX", "INSTA", "BOOKING", "CONTENT", "CRM", "BILLING", "DASHBOARD", "MENU", "DOMAIN"]);
-
-// Guides sent by DM when someone comments a keyword. Genuinely useful (owner, 11 Dec), each under ~950 characters.
-export const GUIDE_OVERRIDE = {
-WEBSITE: `Here you go! Before you build a website, decide:
-
-🎯 The goal: calls, WhatsApp enquiries, bookings or sales? Build the site around that one action
-👥 Who your customer is and what they search for
-📄 Pages you really need (often: Home, Services, About, Contact)
-✍️ Who writes the text and gives photos (this delays most sites)
-🔑 The domain and admin login must be in YOUR name and email, not the developer's
-📱 Mobile first: most visitors come from phones
-⚡ It must open fast on mobile data
-🔄 Who updates it after launch
-
-💡 What decides the cost: number of pages, features (booking, shop, login), content work and ongoing support. We explain it on a call.
-
-What does your business do, and where is it?`,
-LANDING: `Here you go! Landing page checklist:
-
-🎯 One page, one offer, one goal
-🪝 A headline that says the benefit in one line
-✅ 3 to 5 points on why to choose you
-📸 Real photos of your work or place
-🔘 ONE clear button (Call, WhatsApp or Book) repeated top and bottom
-❓ Answer the top 3 questions people ask you
-📱 Check it on a phone before running ads to it
-📊 Track how many people clicked the button
-
-💡 Website vs landing page: a website explains your whole business; a landing page sells one thing.
-
-What will your landing page be for?`,
-SHOP: `Here you go! Online shop starter guide:
-
-📸 Clear product photos on a plain background
-🏷 Name, size/variant and stock for every product
-💳 Payments: UPI and cards through a payment gateway (it takes a small fee per order and needs your business KYC)
-🚚 Delivery: who packs, which courier, delivery areas, delivery time
-↩️ A simple return/refund rule, written on the site
-🔔 Order alerts to your phone so no order is missed
-🧾 Bills and order records in one place
-
-🤔 Own site or marketplace? Marketplace: their customers, their rules and commission. Own site: your customers and your brand. Many start with both.
-
-What do you sell, and how many products roughly?`,
-PWA: `Here you go! PWA in simple words:
-
-📱 A PWA is a website that installs on the phone like an app
-🏠 It sits on the home screen with your icon
-🚫 No Play Store / App Store approval needed
-💻 One build works on phones and computers
-📶 Can work partly offline and send notifications (Android; iPhone from iOS 16.4 for installed PWAs)
-🔄 Updates reach everyone instantly, no app update needed
-
-🤔 PWA or app? If customers just need to see, order, book or check something, a PWA is usually enough. A full app makes sense for heavy phone features.
-
-What do you want your customers to do with it?`,
-APP: `Here you go! Before you build an app, ask:
-
-👥 Who will install it, and why would they open it again?
-🎯 What's the ONE main job of the app?
-🤔 Could a website or PWA do the same job?
-🤖 Android, iPhone or both?
-🏪 Play Store needs a developer account; App Store needs an Apple developer membership; both review your app
-🔄 Apps need updates for new phone versions: plan who maintains it
-🔐 Where the app's data is stored and who owns it
-
-💡 What decides the cost: platforms, number of screens, logins, payments, admin panel and maintenance.
-
-What's the app idea, and who is it for?`,
-SOFTWARE: `Here you go! Planning custom software:
-
-📝 Write your current process step by step (enquiry → order → bill → delivery...)
-👥 List who uses it: owner, staff, customers
-📊 List the reports you want every day/week
-🧩 Check if a ready-made tool already does 80% of it
-🛠 Go custom when your way of working is unique
-🔐 Data must belong to your business, with backups
-🚀 Start with the most painful part first, then add more
-
-💡 Moving from Excel makes sense when many people edit the same file, data gets lost, or reports take hours.
-
-What do you track today, and where?`,
-DESIGN: `Here you go! Good design checklist:
-
-👁 UI = how it looks. UX = how easy it is to finish the job
-👆 Big, clear buttons; one main action per screen
-🔢 Fewer steps to order, book or pay
-🔤 Text readable on a small phone
-👵 The "mother test": can someone non-technical use it without help?
-🎨 Same colours, fonts and layout on every screen
-🧪 Make a clickable prototype first (e.g. Figma) and test with real users: changing a design is easier than changing code
-
-Is this for an app, a website or software?`,
-FIX: `Here you go! Website health checklist:
-
-⚡ Speed: test your link on Google PageSpeed Insights (free)
-📱 Mobile: open it on a phone; nothing should be cut or tiny
-🔒 HTTPS: is there a padlock next to your address?
-📞 Do the call, WhatsApp and form buttons actually work?
-📍 Are phone, address and timings correct?
-🔄 Are plugins/themes updated? Old ones are a common security risk
-💾 Is there a recent backup?
-🔑 Do YOU have the domain account and admin login?
-
-If the developer has left and you don't have the login, recover access first.
-
-What's your website address, and what's going wrong?`,
-INSTA: `Here you go! Instagram automation guide:
-
-💬 Comment-to-DM: people comment a keyword and get your guide or price list by DM automatically
-🌙 Night replies: the first reply goes instantly, even at 2 am
-🎬 Scheduled reels: posting runs on a schedule
-📋 Every DM can be saved as a lead for follow-up
-✅ Only Instagram's official system (Meta API) is safe
-⚠️ Instagram only allows automated DMs to people who messaged or commented first, within 24 hours
-🚫 Follow/like bots and unofficial tools break the rules and can get the account blocked
-
-Need: a professional (business/creator) Instagram account.
-
-What's your business, and what do you want automated?`,
-BOOKING: `Here you go! Online booking system guide:
-
-📅 Customers see free slots and book themselves
-✅ Instant confirmation, and a reminder before the visit (fewer no-shows)
-👩‍⚕️ Separate calendars per doctor, staff or room
-🗂 Today's bookings on one screen
-⏱ Decide the slot length for each service
-↩️ Write a clear cancellation/reschedule rule
-💳 Decide if you take an advance payment
-
-Works well for clinics, salons, tuition centres, consultants and homestays.
-
-What's your business, and how do people book today?`,
-CONTENT: `Here you go! AI content automation guide:
-
-💡 AI drafts post ideas, captions and scripts from your topics
-🗓 A system can schedule and post them automatically
-📏 YOU set the rules: what to say, tone, words to avoid, claims never to make
-👀 Someone still checks quality now and then
-🔁 Without rules, AI repeats itself and can make mistakes
-📊 Track which posts bring enquiries, and make more of those
-
-Good for busy owners who know their business but have no time to post daily.
-
-Where do you post now, and how often?`,
-CRM: `Here you go! Customer list (CRM) guide:
-
-📥 Every enquiry goes into one list: Instagram, calls, walk-ins
-🏷 Each has a status: New, Called, Quoted, Won, Lost
-📅 Every lead has a next follow-up date
-🔔 Reminders so no follow-up is forgotten
-👥 The whole team sees the same list
-🔐 When staff leave, customer history stays with the business
-📊 See which source brings the most customers
-
-Start simple: even a basic list beats leads lost in phone chats.
-
-Where do you keep enquiries today?`,
-BILLING: `Here you go! Billing and payment link guide:
-
-🧾 Online invoices, with GST details where needed
-🔗 Payment links / UPI QR sent on WhatsApp or email
-✅ Receipts go automatically when someone pays
-📋 A list of who has paid and who hasn't
-🔔 Reminders for pending payments
-💳 Payment gateways take a small fee per transaction and need business KYC: ask before choosing one
-
-How do you bill today, and roughly how many bills a month?`,
-DASHBOARD: `Here you go! Business dashboard guide:
-
-📊 One phone screen with the numbers you check daily
-💰 Sales, enquiries, stock, expenses, branch-wise
-🌍 Check from anywhere, including from the Gulf
-🔄 Numbers come in automatically from your billing or records
-🚦 Highlights what needs attention (low stock, a branch behind)
-🔢 Start with 5 numbers you really look at
-
-Where is your data today: billing software, Excel or an app?`,
-MENU: `Here you go! QR menu guide:
-
-📱 Customers scan the QR on the table and see the menu on their phone
-✏️ Change items anytime: no reprinting
-📸 Add photos so people choose faster
-🛒 Optional: order from the menu, or a WhatsApp order button
-🌐 Can show Malayalam and English
-🖨 Print the QR big and clear, and test it before placing it
-
-Works for restaurants, cafes, bakeries and shops (as a QR catalogue).
-
-What's your business, and roughly how many items?`,
-DOMAIN: `Here you go! Domain, hosting and email guide:
-
-🌐 Domain = your name online (yourbusiness.com); it renews every year
-🖥 Hosting = where your website lives
-📧 Business email = you@yourbusiness.com: looks trustworthy and stays with the business when staff change
-🔑 Keep the domain in YOUR name and email, not the developer's
-📅 Note renewal dates: a missed renewal takes the site and email down
-💾 Keep regular backups
-🛠 Maintenance = updates, fixes and small changes over time
-
-What do you need: domain, hosting, email or maintenance?`,
-};
+export const TOPIC_MENU = ["KERALA LICENCES","MONTHLY COMPLIANCE","TRADEMARK","FSSAI","IEC","PAYROLL & PF/ESI","HIRING STAFF","STAFF AGREEMENTS","BUSINESS CONTRACTS","PRICING","GO-TO-MARKET","LOAN OR INVESTOR","PROJECT REPORT"];
+export const TOPIC_MENU_MAP = {"kerala licences":"co","monthly compliance":"acc","trademark":"tm","fssai":"fssai","iec":"iec","payroll & pf/esi":"pay","hiring staff":"hire","staff agreements":"staff","business contracts":"contract","pricing":"price","go-to-market":"gtm","loan or investor":"fundfit","project report":"dpr","pravasi founder":"nri","payment gateway":"pg"};
+export const TOPIC_LIST = "Kerala licences, GST and income-tax filings, trademarks, FSSAI food registration, import/export (IEC), payroll and PF/ESI, hiring, staff agreements, business contracts, pricing, getting your first customers, loans vs investors, project reports for bank loans, pravasi (NRI/returnee) business loans, and payment gateways";
+export const KW_ML = [[/ലൈസൻസ്/, "SHOPS"], [/ട്രേഡ്\s*മാർക്ക്/, "TRADEMARK"], [/എക്സ്പോർട്ട്/, "EXPORT"], [/ശമ്പള/, "PAYROLL"], [/കരാർ/, "CONTRACT"], [/വില/, "PRICING"], [/പ്രവാസി/, "PRAVASI"]];
+export const KW_NOFUZZ = new Set(["IEC", "ITR", "GTM", "DPR", "FOOD", "ESIC", "STAFF", "BRAND"]);
+export const KW_UPPER_IN_LONG = new Set(["SHOPS","KSMART","ITR","ACCOUNTS","TRADEMARK","BRAND","FSSAI","FOOD","IEC","EXPORT","ESIC","PAYROLL","HIRING","INTERVIEW","STAFF","OFFERLETTER","CONTRACT","VENDOR","PRICING","MARGIN","GTM","FIRSTSALE","FUNDFIT","WORKINGCAP","PROJECTREPORT","DPR","PRAVASI","NORKA","GATEWAY","PAYMENT"]);
+export const GUIDE_OVERRIDE = {};

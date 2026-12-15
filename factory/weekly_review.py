@@ -8,11 +8,11 @@ import os, re, sys, json, time, datetime, urllib.request, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import topics
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-B = "https://digitalkada-autopilot.digitalkada.workers.dev"
+B = "https://samrambham-autopilot.samrambham.workers.dev"
 UA = {"User-Agent": "Mozilla/5.0 (rl-kerala-reels weekly)"}
 FLOOR, STEP = 0.01, 0.005
 
-CONVERSIONS_TARGET = 10   # Digital Kada (owner, 13 Dec): at least 10 conversions (projects marked Closed) a month, whole account
+CONVERSIONS_TARGET = 10   # Samrambham Kerala (owner, 13 Dec): at least 10 conversions (projects marked Closed) a month, whole account
 LEADS_TARGET = 120         # about 4 leads a day (120/month), stretch 8 a day (240/month)
 LEADS_STRETCH = 240
 TARGET = 8                 # leads a month per topic (120 / 15 topics)

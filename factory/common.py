@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H, FPS, SR = 1080, 1920, 30, 44100
 FD = f"{ROOT}/assets/fonts"
-BRAND = "digital.kada"
+BRAND = "samrambham_kerala"
 
 _fc = {}
 def font(script, size, wt=800):

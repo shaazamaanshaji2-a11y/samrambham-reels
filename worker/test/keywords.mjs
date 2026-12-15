@@ -24,7 +24,7 @@ for (const k of m.KEYWORDS) {
   for (const v of variants) for (const p of (v === k ? posts : posts.slice(0, 40)).filter(p => !ownPost.has(p))) { const r = await resolve(v, p); if (T[r] !== t) { fails.push(`"${v}" on ${p} -> ${r || "nothing"} (${T[r]}), expected ${t}`); break; } }
 }
 for (const [w, v] of Object.entries(map)) { const r = await resolve(w, v.item); if (T[r] !== T[v.base]) fails.push(`own keyword ${w} on its post ${v.item} -> ${r}, expected ${v.base}`); }
-const phrases = { "web site": "co", "dash board": "dash", "landing page": "co" };
+const phrases = { "project report": "dpr", "offer letter": "staff", "trade mark": "tm" };
 for (const [p, t] of Object.entries(phrases)) for (const item of posts.slice(0, 60)) { const r = await resolve(p, item); if (T[r] !== t) { fails.push(`"${p}" on ${item} -> ${r}, expected ${t}`); break; } }
 console.log(fails.length ? `KEYWORD TEST FAILED (${fails.length}):\n` + fails.slice(0, 80).join("\n") : `keyword test OK: ${m.KEYWORDS.length} keywords, ${Object.keys(map).length} own keywords, ${posts.length} posts`);
 process.exit(fails.length ? 1 : 0);

@@ -19,16 +19,16 @@ PREFIX = dict(re.findall(r'"(\w+)": "(\w+)"', open(CB).read().split("PREFIX = {"
 
 # 3D scenes: who speaks first (A) addresses the second by name, and back (same map the Claude writers used)
 SC = {"office": ("രാഹുലേ", "നേഹേ"), "home": ("അരുണേ", "സ്നേഹേ"), "shop": ("സുരേഷേ", "ബിനൂ"), "cafe": ("റോഷാ", "ആൽവിനേ"), "classroom": ("ആദർശേ", "നിമ്മീ"),
-      "hotellobby": ("ജെയ്സൺ", "നീതൂ"), "gulfoffice": ("ആസിഫേ", "ഷഹാനേ"), "teashop": ("വിഷ്ണൂ", "അനൂ"), "canteen": ("അമലേ", "ആതിരേ")}   # Digital Kada: business places (A says the first name to V, V the second to A)
+      "hotellobby": ("ജെയ്സൺ", "നീതൂ"), "gulfoffice": ("ആസിഫേ", "ഷഹാനേ"), "teashop": ("വിഷ്ണൂ", "അനൂ"), "canteen": ("അമലേ", "ആതിരേ")}   # Samrambham Kerala: business places (A says the first name to V, V the second to A)
 HDR = '''import importlib.util, os
 _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
 duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
 desk = _h.desk
 '''
 
-RULES = """You write short Instagram reel scripts in natural, casual spoken Malayalam (as people in Kerala really talk) for @digital.kada,
-a faceless page with simple tech tips (websites, online shops, apps, software, automation) for Malayali business owners in Kerala and abroad. Each script is a 2-person conversation in a 3D scene.
-The content is useful tech awareness for business owners, never an advert.
+RULES = """You write short Instagram reel scripts in natural, casual spoken Malayalam (as people in Kerala really talk) for @samrambham_kerala,
+a faceless page with simple business tips (licences, GST and accounts, trademarks, FSSAI, exports, staff and payroll, contracts, pricing, getting customers, loans and project reports) for Malayali business owners in Kerala and abroad. Each script is a 2-person conversation in a 3D scene.
+The content is useful business awareness for business owners, never an advert.
 HARD RULES (a script that breaks any of them is thrown away):
 - Facts ONLY from the FACTS block. If unsure, leave it out. Never invent numbers, dates, distances, durations, routes or names of places.
 - 13 Dec (owner): the HOOK is spoken first, so it must be a complete question a stranger understands alone (who/what/situation), e.g. "ഇൻസ്റ്റഗ്രാം പേജ് ഉണ്ടെങ്കിൽ വെബ്സൈറ്റ് വേണോ?". The FIRST dialogue line must also make sense on its own: never start mid-conversation or with words like 'that', 'this', 'it' referring to something not yet said.
@@ -91,7 +91,7 @@ def existing(t):
 
 def runway():
     try:
-        m = json.load(urllib.request.urlopen("https://shaazamaanshaji1-eng.github.io/digitalkada-reels/manifest.json", timeout=60))
+        m = json.load(urllib.request.urlopen("https://shaazamaanshaji2-a11y.github.io/samrambham-reels/manifest.json", timeout=60))
         left = {t: (v.get("reel_scripts", 0) if isinstance(v, dict) else v) for t, v in m.get("bank_left_by_topic", {}).items()}
     except Exception: left = {}
     per_day = 44    # BlueShell: plan for the full Instagram-limit stage (~44 reels a day) so the backup is always ahead of the ramp
@@ -112,7 +112,7 @@ def lessons():
     except Exception: pass
     try:   # 9 Dec: questions asked in comments and DMs (no names), newest first
         import urllib.request as _u
-        cr = json.load(_u.urlopen("https://digitalkada-autopilot.digitalkada.workers.dev/public/content_requests", timeout=20))[-15:][::-1]
+        cr = json.load(_u.urlopen("https://samrambham-autopilot.samrambham.workers.dev/public/content_requests", timeout=20))[-15:][::-1]
         if cr: out += "\n\nREAL QUESTIONS FROM FOLLOWERS (answer one of these in a script when it fits this topic; use only facts you are sure of):\n" + "\n".join("- " + str(x.get("text", ""))[:200] for x in cr)
     except Exception: pass
     return out
@@ -180,7 +180,7 @@ def render(t, sc, i):
     return sid, (f"duo({sid!r}, {seg!r}, {random.choice('AB')!r}, {scene!r}, {sc['hook'].strip()!r}, {lines!r},\n {sc['end'].strip()!r}, {cta}, theme={theme!r},\n"
                  f" cap_ml={sc['cap_ml'].strip()!r},\n cap_en={sc['cap_en'].strip()!r},\n cap_mg={sc['cap_mg'].strip()!r})\n\n")
 
-TOON_RULES = """You continue a numbered 2D cartoon story series for the Instagram account @digital.kada (Malayalam, simple tech tips for business owners).
+TOON_RULES = """You continue a numbered 2D cartoon story series for the Instagram account @samrambham_kerala (Malayalam, simple business tips for business owners).
 Same characters every episode: a hero (A), a wise elder mentor (B) who gives the lesson, sometimes a friend (C). Each episode teaches ONE point from the FACTS block,
 continues naturally from the previous episode's "next" teaser, and stands on its own (no teaser for a next episode).
 """ + RULES.split("HARD RULES", 1)[1].split("- SHORT:", 1)[0] + """- hook: at most 7 words, max 3 short lines (use \\n), a quote or the painful moment.
@@ -243,16 +243,16 @@ def toon_id(t, last):
 def toon_due(t):
     """write cartoon episodes when the topic has fewer than 6 unposted ones (about a quarter of posts are cartoons)"""
     try:
-        posted = set(json.load(urllib.request.urlopen(urllib.request.Request("https://digitalkada-autopilot.digitalkada.workers.dev/public/posted", headers={"User-Agent": "Mozilla/5.0"}), timeout=30)))
+        posted = set(json.load(urllib.request.urlopen(urllib.request.Request("https://samrambham-autopilot.samrambham.workers.dev/public/posted", headers={"User-Agent": "Mozilla/5.0"}), timeout=30)))
     except Exception: posted = set()
     toon_series(t)
     left = [x for x in _toons if x.get("topic") == t and x["id"] not in posted]
     return len(left) < 6
 
 # ---------------- desk reels (10 Dec): 2D, two humans at a desk (factory/desk.py), about 1 in 5 reel scripts
-DESK_RULES = """You write one kind of Instagram reel for @digital.kada (business owners who need a website, app or software):
+DESK_RULES = """You write one kind of Instagram reel for @samrambham_kerala (Malayali business owners: licences, GST and accounts, trademarks, FSSAI, exports, staff and payroll, contracts, pricing, getting customers, loans and project reports):
 a 30-50 second flat 2D cartoon where TWO ORDINARY PEOPLE sit side by side at a desk. W is worried. K is a calm friend who knows the subject
-(a friend who builds websites, a cousin who works in IT, a tech-savvy colleague).
+(a friend who is a chartered accountant, a cousin who runs a business, a colleague who has done it before).
 Both are HUMANS: never a robot, an AI, a mascot or an animal, and never mention AI. The factory picks the two people and draws their names, so
 NEVER write W's or K's name, and NEVER use address words like ചേട്ടാ, ചേച്ചീ, ഇക്കാ, ഇത്താ, മോനേ, മോളേ, സാറേ, മാഡം, ഡാ, അളിയാ (their gender is not known). Use നീ / നിനക്ക്.
 STORY PATTERN (follow it):

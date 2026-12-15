@@ -134,8 +134,8 @@ for x in banks["reels"]:
 
 # 4. no rupee sign and no service-price words in any bank text (statutory late fee "ലേറ്റ് ഫീ" is allowed)
 PRICE = re.compile(r"(^|[\s\"'(.,!?])(വില|വിലയ്ക്ക്|ചാർജ്|ചാർജ്ജ്|ഡിസ്കൗണ്ട്|ഓഫർ|ഓഫറ്|പാക്കേജ്|ഫ്രീ|സൗജന്യ\w*|റേറ്റ്|റേറ്റുകൾ|price|prices|discount|cheap|affordable|offer|offers|package|packages|free|rate|rates|tariff)($|[\s\"'),.!?])", re.I)
-# Digital Kada (owner, 13 Dec): never promise results (orders, sales, ranking, leads)
-NOPE = re.compile(r"ഗ്യാരന്റി|ഗ്യാരണ്ടി|ഉറപ്പായും\s*(ഓർഡർ|സെയിൽ|ലീഡ്)|100\s*%|guarantee[ds]?|guaranteed|rank\s*1|#1\s*on\s*google|overnight\s*success", re.I)   # Digital Kada (owner, 13 Dec): never promise results
+# Samrambham Kerala (owner, 13 Dec): never promise results (orders, sales, ranking, leads)
+NOPE = re.compile(r"ഗ്യാരന്റി|ഗ്യാരണ്ടി|ഉറപ്പായും\s*(ഓർഡർ|സെയിൽ|ലീഡ്)|100\s*%|guarantee[ds]?|guaranteed|rank\s*1|#1\s*on\s*google|overnight\s*success", re.I)   # Samrambham Kerala (owner, 13 Dec): never promise results
 for f in sorted(glob.glob(f"{ROOT}/bank/*.py") + glob.glob(f"{ROOT}/bank/*/*.py")):
     for k, line in enumerate(open(f, encoding="utf-8"), 1):
         if line.lstrip().startswith("#"): continue
