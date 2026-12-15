@@ -10,5 +10,5 @@ jobs:
         run: |
           cd factory && python3 -c "
           import ai_router
-          a,p,m = ai_router.chat([{'role':'user','content':'Write a 4-line casual Malayalam dialogue (in Malayalam script) between a home baker and a friend about whether FSSAI registration is needed. Return JSON {\"lines\":[...]}'}], max_tokens=1500)
+          a,p,m = ai_router.chat([{'role':'user','content':'Write a 4-line casual Malayalam dialogue (in Malayalam script) between a home baker and a friend about whether FSSAI registration is needed. Answer only with JSON: an object with key lines, a list of the 4 Malayalam lines.'}], max_tokens=1500)
           print(p, m); print(a)"
