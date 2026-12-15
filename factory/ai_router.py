@@ -23,7 +23,7 @@ PROVIDERS = {
     "sarvam":     ("SARVAM_API_KEY", "https://api.sarvam.ai/v1", "sarvam-105b", {}),   # 15 Dec: Indian, Malayalam-native, free per token
     "sambanova":  ("SAMBANOVA_API_KEY", "https://api.sambanova.ai/v1", "Meta-Llama-3.3-70B-Instruct", {}),
 }
-DEFAULT_ORDER = ["sarvam", "zai", "groq", "openrouter", "gemini", "mistral", "nvidia", "cohere", "xai", "cloudflare"]
+DEFAULT_ORDER = ["sarvam", "groq", "openrouter", "zai", "gemini", "mistral", "nvidia", "cohere", "xai", "cloudflare"]
 USAGE = os.environ.get("AI_USAGE_FILE", "ai_usage.json")
 DAILY_CAP = int(os.environ.get("AI_DAILY_CAP", "400"))   # calls per provider per day, a safety net under free limits
 
