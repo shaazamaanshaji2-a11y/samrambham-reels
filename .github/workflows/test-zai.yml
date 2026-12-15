@@ -1,0 +1,14 @@
+name: test-zai
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: { ZAI_API_KEY: "${{ secrets.ZAI_API_KEY }}", AI_ORDER: zai }
+        run: |
+          cd factory && python3 -c "
+          import ai_router
+          a,p,m = ai_router.chat([{'role':'user','content':'Write a 4-line casual Malayalam dialogue (in Malayalam script) between a shop owner and a friend about the Shops Act registration. Answer only with JSON: an object with key lines, a list of the 4 Malayalam lines.'}], max_tokens=1500)
+          print(p, m); print(a)"
