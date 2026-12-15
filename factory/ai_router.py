@@ -20,9 +20,10 @@ PROVIDERS = {
     "zai":        ("ZAI_API_KEY", "https://api.z.ai/api/paas/v4", "glm-4.5-flash", {}),
     "cohere":     ("COHERE_API_KEY", "https://api.cohere.ai/compatibility/v1", "command-a-03-2025", {}),
     "github":     ("GH_MODELS_TOKEN", "https://models.github.ai/inference", "openai/gpt-4.1", {}),   # 15 Dec: free GitHub Models via the workflow token (no signup)
+    "sarvam":     ("SARVAM_API_KEY", "https://api.sarvam.ai/v1", "sarvam-105b", {}),   # 15 Dec: Indian, Malayalam-native, free per token
     "sambanova":  ("SAMBANOVA_API_KEY", "https://api.sambanova.ai/v1", "Meta-Llama-3.3-70B-Instruct", {}),
 }
-DEFAULT_ORDER = ["groq", "openrouter", "gemini", "mistral", "nvidia", "zai", "cohere", "xai", "cloudflare"]
+DEFAULT_ORDER = ["sarvam", "groq", "openrouter", "gemini", "mistral", "nvidia", "zai", "cohere", "xai", "cloudflare"]
 USAGE = os.environ.get("AI_USAGE_FILE", "ai_usage.json")
 DAILY_CAP = int(os.environ.get("AI_DAILY_CAP", "400"))   # calls per provider per day, a safety net under free limits
 
@@ -86,7 +87,7 @@ def _call(name, messages, json_mode, max_tokens, temperature, timeout):
         if name == "nvidia": timeout = min(timeout, 90)
         if json_mode and name not in ("cohere",): body["response_format"] = {"type": "json_object"}
         req = urllib.request.Request(base + "/chat/completions", data=json.dumps(body).encode(),
-                                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json", **UA, **hdr})
+                                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json", **({"api-subscription-key": key} if name == "sarvam" else {}), **UA, **hdr})
         try:
             r = json.load(urllib.request.urlopen(req, timeout=timeout))
             txt = r["choices"][0]["message"]["content"] or ""
