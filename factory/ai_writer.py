@@ -373,7 +373,7 @@ def check():
     return r.returncode == 0, r.stdout + r.stderr
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--target", type=int, default=60); ap.add_argument("--per-call", type=int, default=7)
+    ap = argparse.ArgumentParser(); ap.add_argument("--target", type=int, default=60); ap.add_argument("--per-call", type=int, default=3)
     ap.add_argument("--topics", default=""); ap.add_argument("--desk", type=int, default=0); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
     if not ai_router.available(): print("No AI keys found: add at least one provider key as a GitHub secret."); sys.exit(2)
     order = [t for t in a.topics.split(",") if t] or [t for d, t in runway() if d < 45]   # topics with 45+ days of scripts are skipped (saves the free quota)
