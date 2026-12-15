@@ -1,0 +1,14 @@
+name: test-sarvam
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: { SARVAM_API_KEY: "${{ secrets.SARVAM_API_KEY }}", AI_ORDER: sarvam }
+        run: |
+          cd factory && python3 -c "
+          import ai_router
+          a,p,m = ai_router.chat([{'role':'user','content':'Write a 4-line casual Malayalam dialogue (in Malayalam script) between a home baker and a friend about whether FSSAI registration is needed. Return JSON {\"lines\":[...]}'}], max_tokens=1500)
+          print(p, m); print(a)"
