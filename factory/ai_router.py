@@ -43,7 +43,7 @@ def _save(u):
 UA = {"User-Agent": "Mozilla/5.0 (rl-kerala-reels ai-writer)", "Accept": "application/json"}   # Groq's Cloudflare blocks the default Python agent (error 1010)
 # "auto": list the provider's models and take the first that matches these preferences (free model names change often)
 PREF = {"gemini": ["gemini-3.5-flash", "gemini-3-flash", "gemini-flash-latest", "gemini-2.5-flash", "flash"],
-        "groq": ["gpt-oss-120b", "llama-4-maverick", "qwen3", "llama-3.3-70b", "kimi"],
+        "groq": ["gpt-oss-120b", "llama-4-maverick", "llama-3.3-70b", "kimi"],
         "mistral": ["mistral-medium-latest", "mistral-small-latest", "mistral-large-latest"],
         "nvidia": ["deepseek-v3", "qwen3", "llama-4-maverick", "gpt-oss-120b", "llama-3.3-nemotron", "mistral-large"]}
 _auto = {}
