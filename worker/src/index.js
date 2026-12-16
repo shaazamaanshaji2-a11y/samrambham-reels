@@ -262,6 +262,10 @@ async function postReel(env, topic = "co", want = "reel") {
     : (topicOf(i) === topic && (want === "tip" ? i.theme === "tip" : !SPECIAL.includes(i.theme)))));
   if (want === "news") avail.sort((a, b) => ["correction", "thanks", "news", "opportunity"].indexOf(a.theme) - ["correction", "thanks", "news", "opportunity"].indexOf(b.theme) || (b.built || 0) - (a.built || 0));
   if (want !== "reel") { if (!avail.length) { await log(env, `no ${want} item for ${topic}: slot left empty`); return; } return publishReel(env, avail[0], topicOf(avail[0]), m, posted); }
+  if (!avail.length && want === "reel") {   // 16 Dec: small stock — if this slot's topic has no reel, post the best one from any topic instead of leaving the slot empty
+    const any = m.items.filter(i => !posted[i.id] && (i.v || 1) >= minV(m) && !RETIRED.includes(i.id) && !((i.built || 0) < (MIN_BUILT[i.id] || 0)) && live_(i) && !SPECIAL.includes(i.theme));
+    if (any.length) { await log(env, `${topic} empty: posting ${any[0].id} from ${topicOf(any[0])}`); return publishReel(env, any[0], topicOf(any[0]), m, posted); }
+  }
   if (!avail.length) { await env.STATE.put("owed", String(Math.min(20, +(await env.STATE.get("owed") || 0) + 1))); await log(env, `NO STOCK: ${topic} reel library empty (owed, posts as soon as reels exist)`); await alertOnce(env, "noreel_" + topic, `⚠️ [${L}] Reel library is empty. Nothing to post. Check the factory on GitHub.`); return; }
   if (avail.length < 8 && IST().getUTCHours() === 7 && IST().getUTCMinutes() < 30) await alertOnce(env, "lowreel_" + topic, `⚠️ [${L}] Reel backup is low: ${avail.length} left. The refill task writes more scripts automatically.`);
   const recent = Object.values(posted).filter(p => topicOf(p) === topic).sort((a, b) => b.t - a.t).slice(0, 2);
