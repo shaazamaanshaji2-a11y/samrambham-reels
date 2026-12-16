@@ -165,7 +165,19 @@ def review(t, scripts, writer):
     for i, why in sorted(bad.items()): print(f"[writer] {t}: reviewer ({prov}) rejected #{i}: {str(why)[:160]}")
     return [s for i, s in enumerate(scripts) if i not in bad]
 
+def wrap(text, width):
+    """16 Dec: break any screen line longer than check_bank's limit at a word gap (was: the whole script was dropped)"""
+    out = []
+    for line in str(text).replace("\\n", "\n").split("\n"):
+        cur = ""
+        for w in line.split():
+            if cur and len(cur) + 1 + len(w) > width: out.append(cur); cur = w
+            else: cur = (cur + " " + w).strip()
+        if cur: out.append(cur)
+    return "\n".join(out)
+
 def render(t, sc, i):
+    sc = dict(sc, hook=wrap(sc.get("hook", ""), 38), end=wrap(sc.get("end", ""), 32))
     p = PREFIX.get(t, t[:2]); theme = sc["theme"] if sc["theme"] in ("crm", "faq", "new", "tip") else "faq"
     sid = f"{p}{'t' if theme == 'tip' else 'd'}{i:03d}"
     scene = sc["scene"] if sc["scene"] in SC else random.choice(list(SC))
