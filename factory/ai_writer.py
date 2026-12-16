@@ -140,11 +140,12 @@ def ask(t, n, start):
     out, prov, model = ai_router.chat([{"role": "system", "content": RULES}, {"role": "user", "content": user}], validate=ok)
     return out["scripts"], prov, model
 
-REVIEW = """You are a strict fact and rules checker for short Malayalam business reels. For each script, compare every claim with the FACTS block.
-Reject a script if it: gives a tip or advice that is not in FACTS, presents an invented case as a real success story, states anything not supported by FACTS (requirements, eligibility, numbers, dates, deadlines, schemes, sections), adds conditions FACTS doesn't give,
-promises a result (loan, grant, funding, selection, registration approval, sales), mentions any price or fee for our services, sells ("our team will do it", offer, package),
-mentions fee/fees/price/cost/charge (or ഫീസ്/വില) in any field, uses "ഉറപ്പ്"-style guarantees, has English words (other than capital abbreviations like GST, ROC, KSUM) inside the Malayalam hook, lines or end,
-or has a hook longer than 8 words. Be strict: when unsure, reject.
+REVIEW = """You are a fact and rules checker for short Malayalam business reels. For each script, compare every claim with the FACTS block.
+The two speakers are FICTIONAL characters with names by design (a story-style dialogue): their names and their situation are fine and are NOT "invented success stories".
+Reject a script ONLY if it: states a fact, number, date, amount, eligibility rule, penalty or scheme detail that contradicts FACTS or is clearly not in FACTS; claims a real, named person or case actually happened;
+promises a result (loan, grant, funding, approval, sales) as certain or uses "ഉറപ്പ്"-style guarantees; mentions a price, fee, offer or package for OUR page's services or tries to sell them;
+or has a hook longer than 8 words. Allowed (16 Dec): general sensible steps that follow from FACTS (keep records, ask the office, file on time), official form names and capital abbreviations in English letters.
+When a script is basically correct, keep it.
 Return JSON only: {"reject": [{"i": <index starting at 0>, "why": "<short reason>"}]}"""
 
 def review(t, scripts, writer):

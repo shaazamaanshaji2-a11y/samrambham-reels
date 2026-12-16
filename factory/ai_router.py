@@ -45,7 +45,7 @@ def _save(u):
 UA = {"User-Agent": "Mozilla/5.0 (rl-kerala-reels ai-writer)", "Accept": "application/json"}   # Groq's Cloudflare blocks the default Python agent (error 1010)
 # "auto": list the provider's models and take the first that matches these preferences (free model names change often)
 PREF = {"gemini": ["gemini-3.5-flash", "gemini-3-flash", "gemini-flash-latest", "gemini-2.5-flash", "flash"],
-        "groq": ["gpt-oss-120b", "llama-4-maverick", "llama-3.3-70b", "kimi"],
+        "groq": ["gpt-oss-120b", "kimi-k2", "qwen3-32b", "llama-3.3-70b", "llama-4-maverick", "llama-4-scout", "gpt-oss-20b"],   # 16 Dec: each Groq model has its own daily token limit; walk through them
         "mistral": ["mistral-medium-latest", "mistral-small-latest", "mistral-large-latest"],
         "nvidia": ["deepseek-v3", "qwen3", "llama-4-maverick", "gpt-oss-120b", "llama-3.3-nemotron", "mistral-large"]}
 _auto = {}
@@ -58,7 +58,7 @@ def _auto_models(name, base, key, hdr):
     out = []
     for p in PREF.get(name, []):
         out += [i for i in ids if p in i and i not in out and not any(b in i for b in bad)]
-    _auto[name] = out[:3] or ids[:2]
+    _auto[name] = out[:7 if name == "groq" else 3] or ids[:2]
     return _auto[name]
 
 _or_free = None
