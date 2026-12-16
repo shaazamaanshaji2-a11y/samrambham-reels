@@ -1,1 +1,1 @@
-{"day": "2026-12-16", "calls": {"sarvam": 135, "groq": 46, "zai": 10}, "fails": {"sarvam": 138, "openrouter": 102, "zai": 97, "gemini": 97, "cloudflare": 97, "groq": 94}}
+{"day": "2026-12-16", "calls": {"sarvam": 146, "groq": 49, "zai": 11}, "fails": {"sarvam": 155, "openrouter": 117, "zai": 111, "gemini": 111, "cloudflare": 111, "groq": 107}}
