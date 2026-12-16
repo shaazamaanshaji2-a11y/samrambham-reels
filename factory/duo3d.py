@@ -82,36 +82,8 @@ def _facts(t):
         return str(getattr(topics, "FACTS_" + str(t or "").upper(), ""))[:2500]
     except Exception: return ""
 
-def build(s, out, seed=0):
-    from voice import voice_for
-    scene = s.get("scene", "teashop"); IMG, MOV, FG, SPR = assets(scene, s.get("look", 0))
-    nm = s.get("names") or SCENES[scene]["names"]
-    if not fits(scene, nm): raise ValueError(f"names {nm} do not match the people drawn in {scene} {SCENES[scene]['names']}")
-    NAMES = {"A": (nm[0], (255, 196, 40)), "V": (nm[1], (120, 190, 255))}
-    VOICE = {"A": voice_for(nm[0], 0), "V": voice_for(nm[1], 1)}
-    if VOICE["A"] == VOICE["V"]: VOICE["V"] = VOICE["V"][0] + "2"
-    rng = np.random.default_rng(seed)
-    t = 0.15; segs = []   # no silent intro: the first line is heard at once, the hook stays on screen above it
-    wavs = []
-    # 13 Dec (owner): reels felt like they started in the middle. A speaks the hook question first, so the viewer knows the topic at once.
-    # 14 Dec (owner): one person ASKS (has the situation, asks, reacts, decides), the other ANSWERS (explains) - never both.
-    # Old 4-line scripts (where A sometimes answered his own question) are rewritten by a free AI into that shape,
-    # using ONLY the facts already in the script. Modelled on Rejectionlist's best reel: situation -> question -> clear answer -> why it matters -> decision.
-    # 15 Dec (owner): older scripts still call the person by the scene's OLD (female) name, e.g. "ലക്ഷ്മീ" for the man on the houseboat.
-    # Swap any old-name call for the scene's current A name.
-    _OLD = dict(houseboat="ലക്ഷ്മ", jetty="ഫാത്തിമ", canal="പ്രിയ", sunset="രശ്മ", veranda="ശാന്ത")
-    _st = _OLD.get(s.get("scene", ""))
-    if _st:
-        _pat = re.compile(r"(?<![\u0D00-\u0D7F])" + re.escape(_st) + r"[\u0D3E-\u0D4D\u0D57]*(?![\u0D00-\u0D7F])")
-        s = dict(s, lines=[(w, c, _pat.sub(nm[0], str(x))) for w, c, x in s["lines"]], hook=_pat.sub(nm[0], str(s.get("hook", ""))))
-    # 15 Dec (owner): a new viewer must know what the reel is about. If the page sets CONTEXT_RE/CONTEXT_TAG in topics.py
-    # (BlueShell: houseboat) and neither the headline nor the first line mentions it, the headline gets the context on top.
-    try:
-        import topics as _tp
-        _cre, _ctag = getattr(_tp, "CONTEXT_RE", ""), getattr(_tp, "CONTEXT_TAG", "")
-    except Exception: _cre, _ctag = "", ""
-    if _cre and not re.search(_cre, str(s.get("hook", "")) + " " + str(s["lines"][0][2])):
-        s = dict(s, hook=f"{_ctag}:\n{s.get('hook', '')}".strip())
+def prepare(s, nm, _ctag=""):
+    """Script -> (spoken opening, dialogue lines): asker/answerer rewrite of short scripts, opener, de-duplication. Shared by duo3d and stick."""
     hk = ""; body = list(s["lines"])
     if len(body) <= 4 and AI_DOWN["v"] and time.time() - AI_DOWN["t"] < 1200: raise Deferred("free AIs at their limit (retry in 20 min)")
     if len(body) <= 4:
@@ -187,6 +159,39 @@ def build(s, out, seed=0):
         a, b = _stems(hk), _stems(body[0][2])
         if a and b and len(a & b) / max(1, min(len(a), len(b))) >= 0.34:
             body = body[1:]; print("dropped A's first line (repeated the opening question)", flush=True)
+    return hk, body
+
+def build(s, out, seed=0):
+    from voice import voice_for
+    scene = s.get("scene", "teashop"); IMG, MOV, FG, SPR = assets(scene, s.get("look", 0))
+    nm = s.get("names") or SCENES[scene]["names"]
+    if not fits(scene, nm): raise ValueError(f"names {nm} do not match the people drawn in {scene} {SCENES[scene]['names']}")
+    NAMES = {"A": (nm[0], (255, 196, 40)), "V": (nm[1], (120, 190, 255))}
+    VOICE = {"A": voice_for(nm[0], 0), "V": voice_for(nm[1], 1)}
+    if VOICE["A"] == VOICE["V"]: VOICE["V"] = VOICE["V"][0] + "2"
+    rng = np.random.default_rng(seed)
+    t = 0.15; segs = []   # no silent intro: the first line is heard at once, the hook stays on screen above it
+    wavs = []
+    # 13 Dec (owner): reels felt like they started in the middle. A speaks the hook question first, so the viewer knows the topic at once.
+    # 14 Dec (owner): one person ASKS (has the situation, asks, reacts, decides), the other ANSWERS (explains) - never both.
+    # Old 4-line scripts (where A sometimes answered his own question) are rewritten by a free AI into that shape,
+    # using ONLY the facts already in the script. Modelled on Rejectionlist's best reel: situation -> question -> clear answer -> why it matters -> decision.
+    # 15 Dec (owner): older scripts still call the person by the scene's OLD (female) name, e.g. "ലക്ഷ്മീ" for the man on the houseboat.
+    # Swap any old-name call for the scene's current A name.
+    _OLD = dict(houseboat="ലക്ഷ്മ", jetty="ഫാത്തിമ", canal="പ്രിയ", sunset="രശ്മ", veranda="ശാന്ത")
+    _st = _OLD.get(s.get("scene", ""))
+    if _st:
+        _pat = re.compile(r"(?<![\u0D00-\u0D7F])" + re.escape(_st) + r"[\u0D3E-\u0D4D\u0D57]*(?![\u0D00-\u0D7F])")
+        s = dict(s, lines=[(w, c, _pat.sub(nm[0], str(x))) for w, c, x in s["lines"]], hook=_pat.sub(nm[0], str(s.get("hook", ""))))
+    # 15 Dec (owner): a new viewer must know what the reel is about. If the page sets CONTEXT_RE/CONTEXT_TAG in topics.py
+    # (BlueShell: houseboat) and neither the headline nor the first line mentions it, the headline gets the context on top.
+    try:
+        import topics as _tp
+        _cre, _ctag = getattr(_tp, "CONTEXT_RE", ""), getattr(_tp, "CONTEXT_TAG", "")
+    except Exception: _cre, _ctag = "", ""
+    if _cre and not re.search(_cre, str(s.get("hook", "")) + " " + str(s["lines"][0][2])):
+        s = dict(s, hook=f"{_ctag}:\n{s.get('hook', '')}".strip())
+    hk, body = prepare(s, nm, _ctag)
     LINES = ([("A", "wide", hk)] if hk else []) + body
     for i, (who, cam, txt) in enumerate(LINES):
         w = say(txt, VOICE[who]); vd = wav_len(w); wavs.append((t, w))

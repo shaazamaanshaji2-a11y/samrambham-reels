@@ -12,7 +12,9 @@ import topics
 LIB = f"{ROOT}/library"; os.makedirs(f"{LIB}/media", exist_ok=True)
 MAN = f"{LIB}/manifest.json"
 POSTER_V = 2   # bump when the poster look changes: unposted posters get re-rendered
-VERSION = 19   # v15 (14 Dec): asker/answerer dialogue (one asks, one answers; 6-8 lines), male names in houseboat/jetty/canal/sunset. v14: spoken opening line
+CHAR_STYLE = "stick"   # this page draws people with factory/stick.py
+VERSION = 20   # v20 (16 Dec, owner): Samrambham's own 2D character style (factory/stick.py) replaces the 3D people
+# VERSION 19   # v15 (14 Dec): asker/answerer dialogue (one asks, one answers; 6-8 lines), male names in houseboat/jetty/canal/sunset. v14: spoken opening line
 # One-off re-renders of single unposted reels whose script text changed after they were built (no VERSION bump):
 # id -> cutoff time; a reel built before the cutoff is rebuilt once, first in the run, then its new build time is past it.
 REDO = {"ut013": 1796342564, "wbd111": 1796342564, "gt010": 1796342564,   # 4 Dec: DPIIT / LLP, KYC, GST / GSTIN explained (GLOSSARY rule)
@@ -275,6 +277,7 @@ def main():
         else: return False
         return any(voice_for(n, k) != ("F" if n in FEMALE_V4 else "M") + str(1 + k % 2) for k, n in enumerate(nm))
     def needs(i):
+        if i.get("v", 1) < 20: return True   # v20 (16 Dec): new character style for every unposted reel
         if i.get("v", 1) < 19: return True   # v18 (15 Dec, owner): only fully updated reels are posted. v13/v14 (13 Dec, owner): every reel must be re-rendered with the spoken opening line (never just relabelled)
         if i.get("v", 1) < 3: return True
         sc = byid.get(i["id"])
@@ -340,9 +343,13 @@ def main():
     for s in todo:
         if time.time() - t0 > budget: print("time budget reached"); break
         mod = {"duo3d": "duo3d", "chat": "chat", "list": "listreel", "toon": "toon", "desk": "desk"}[s["kind"]]
+        if CHAR_STYLE == "stick" and s["kind"] in ("duo3d", "desk", "toon"):   # 16 Dec (owner): only the new character style on this page
+            mod = "stick"; hist = sorted([i for i in man["items"] if i.get("cast")], key=lambda i: i.get("built", 0))
+            s = dict(s, recent_people=[c for i in hist[-2:] for c in i["cast"]], recent_pairs=[tuple(sorted(i["cast"])) for i in hist[-15:]],
+                     recent_bgs=[i.get("bg") for i in hist[-8:]])
         build = importlib.import_module(mod).build
-        if s["kind"] == "duo3d": s = place(s, man)
-        if s["kind"] == "desk": s = desk_place(s, man)
+        if s["kind"] == "duo3d" and mod != "stick": s = place(s, man)
+        if s["kind"] == "desk" and mod != "stick": s = desk_place(s, man)
         s = with_kw(s, man)
         out = f"{LIB}/media/{s['id']}.mp4"
         try: info = build(s, out, seed=abs(hash(s["id"])) % 10000)
@@ -356,7 +363,7 @@ def main():
         man["stories"] = [x for x in man["stories"] if x["id"] != "s_" + s["id"]] + [dict(id="s_" + s["id"], image=f"media/{s['id']}_story.jpg", reel=s["id"], topic=topic_of(s))]
         cap = captions.caption(s, s["hook"].replace("\n", " "))
         man["items"] = [i for i in man["items"] if i["id"] != s["id"]] + [dict(id=s["id"], topic=topic_of(s), theme=s.get("theme"), collab=s.get("collab"), expires=s.get("expires"), source=s.get("source"), kind=s["kind"], segment=s["segment"], bucket=s["bucket"], scene=s.get("scene"), look=s.get("look", 0), pair=s.get("pair"), sound=None, kw=s["kw"], base=s["base"], point=s["end"].replace("\n", " "),
-            video=f"media/{s['id']}.mp4", cover=f"media/{s['id']}.jpg", caption=cap, duration=info["duration"], built=int(time.time()), posted=None, v=VERSION)]
+            cast=info.get("cast"), bg=info.get("bg"), video=f"media/{s['id']}.mp4", cover=f"media/{s['id']}.jpg", caption=cap, duration=info["duration"], built=int(time.time()), posted=None, v=VERSION)]
         json.dump(man, open(MAN, "w"), ensure_ascii=False, indent=1)
         print("built", s["id"], info["duration"], flush=True)
     left = len([s for s in bank if s["id"] not in {i["id"] for i in man["items"]}])
