@@ -1,0 +1,38 @@
+name: stick-preview
+# Test bench for the new 2D character style: renders sample reels with real voices and commits them to branch stick-out.
+on:
+  push: { branches: [stick-preview] }
+permissions: { contents: write }
+concurrency: { group: stick-preview, cancel-in-progress: true }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            .voice_cache
+          key: voice-none
+          restore-keys: voice-
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libcairo2
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "git+https://github.com/huggingface/parler-tts.git" soundfile pillow numpy cairocffi opencv-python-headless
+          pip install -q --force-reinstall --no-deps torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -U protobuf sentencepiece
+      - name: Render samples
+        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
+        run: python factory/stick_preview.py
+      - name: Save samples to branch stick-out
+        if: always()
+        run: |
+          cd preview && git init -q && git checkout -q -b stick-out
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "stick samples ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" stick-out
