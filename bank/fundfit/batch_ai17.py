@@ -1,0 +1,24 @@
+# fundfit: written by a free AI (gemini / gemini-3-flash-preview) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.
+import importlib.util, os
+_s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
+duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
+desk = _h.desk
+
+duo('ffd039', 'partnership_raise', 'A', 'office', 'പാർട്ണർഷിപ്പ് ഫേമിൽ പുതിയ ഇൻവെസ്റ്ററെ\nഎടുക്കാൻ പറ്റുമോ?', [('A', 'wide', 'രാഹുലേ, നമ്മുടെ പാർട്ണർഷിപ്പ് ഫേമിലേക്ക് ഒരു ഇൻവെസ്റ്ററെ കിട്ടിയിട്ടുണ്ട്, പണം വാങ്ങി ഷെയർ കൊടുക്കാമോ?'), ('V', 'V', 'നേഹേ, പാർട്ണർഷിപ്പിൽ ഷെയറുകൾ എന്നൊരു രീതിയില്ല, അത് പ്രൈവറ്റ് ലിമിറ്റഡ് കമ്പനികളിലാണ് ഉള്ളത്.'), ('A', 'A', 'അപ്പോൾ ഇൻവെസ്റ്ററെ എങ്ങനെ ബിസിനസിൽ ഉൾപ്പെടുത്താൻ പറ്റും?'), ('V', 'wide', 'ഒന്നുകിൽ ആ വ്യക്തിയെ പാർട്ണറായി ചേർക്കണം, അല്ലെങ്കിൽ ബിസിനസ് എൽഎൽപി ആയി മാറ്റണം.'), ('V', 'V', 'പാർട്ണറായാൽ ആ വ്യക്തിയുടെ സമ്മതവും ബിസിനസിലെ ബാധ്യതകളും കൂടി കണക്കിലെടുക്കേണ്ടി വരും.'), ('A', 'wide', 'ശരിയാണ്, എൽഎൽപി ആക്കുന്നതാകും കൂടുതൽ സുരക്ഷിതം എന്ന് തോന്നുന്നു.')],
+ 'നിക്ഷേപം വാങ്ങും മുൻപ്\nബിസിനസ് ഘടന മാറ്റുക', topics.CTAS['fundfit'][0], theme='new',
+ cap_ml='നിങ്ങളുടെ പാർട്ണർഷിപ്പ് ബിസിനസിലേക്ക് നിക്ഷേപം കൊണ്ടുവരാൻ ആലോചിക്കുന്നുണ്ടോ? സാധാരണ പാർട്ണർഷിപ്പ് ഫേമുകളിൽ ഷെയർ കൈമാറ്റം ചെയ്യാൻ കഴിയില്ല. ഇതിനായി ബിസിനസ് എൽഎൽപി അല്ലെങ്കിൽ പ്രൈവറ്റ് ലിമിറ്റഡ് കമ്പനിയായി മാറ്റുന്നതാണ് നല്ലത്. നിങ്ങളുടെ ബിസിനസ് പാർട്ണർക്ക് ഇത് അയച്ചു കൊടുക്കൂ.',
+ cap_en="Are you planning to raise investment for your partnership firm? Standard partnerships don't have shares; you might need to convert to an LLP or Private Limited. Send this to your business partner.",
+ cap_mg='Ningalude partnership businessilekke investment konduvaran aalochikkunnundo? Partnership firmukalil share exchange cheyyan kazhiyilla. Ithinayi business LLP allenkil Private Limited aayi mattunnathaanu nallathu. Ee video ningalude partnerkku ayachu kodukkoo.')
+
+duo('ffd040', 'profitable_shop', 'B', 'shop', 'ഈട് നൽകാൻ ഒന്നുമില്ലെങ്കിൽ\nബിസിനസ് ലോൺ കിട്ടുമോ?', [('A', 'wide', 'സുരേഷേ, ഷോപ്പ് വിപുലീകരിക്കാൻ ലോൺ വേണം, പക്ഷെ ഈട് നൽകാൻ എന്റെ കയ്യിൽ ഒന്നുമില്ല.'), ('V', 'V', 'ബിനൂ, സിജിടിഎംഎസ്ഇ എന്ന സ്കീം വഴി ഈടില്ലാതെ ചെറുകിട ബിസിനസുകൾക്ക് ലോൺ ലഭിക്കാൻ സാധ്യതയുണ്ട്.'), ('A', 'A', 'ഇത് എല്ലാ ബാങ്കിലും കിട്ടുമോ, എത്ര തുക വരെ ലഭിക്കും?'), ('V', 'wide', 'അംഗീകൃത ബാങ്കുകൾ വഴി പത്ത് കോടി വരെ ഈടില്ലാതെ നൽകാൻ ഇപ്പോൾ അനുമതിയുണ്ട്.'), ('V', 'V', 'പക്ഷെ ലോൺ നൽകണോ വേണ്ടയോ എന്നത് ബാങ്കിന്റെ മാത്രം തീരുമാനമാണ്, കൃത്യമായ പ്രോജക്ട് റിപ്പോർട്ട് വേണം.'), ('A', 'wide', 'എന്നാൽ ശരിയായ പ്രോജക്ട് റിപ്പോർട്ട് തയ്യാറാക്കി ബാങ്കിനെ സമീപിക്കാം.')],
+ 'കൃത്യമായ രേഖകളുണ്ടെങ്കിൽ\nഈടില്ലാതെ ലോൺ ലഭിക്കാം', topics.CTAS['fundfit'][1], theme='faq',
+ cap_ml='ബിസിനസ് ആവശ്യങ്ങൾക്കായി ഈടില്ലാതെ ലോൺ ലഭിക്കാൻ സിജിടിഎംഎസ്ഇ സ്കീമിനെക്കുറിച്ച് അറിയാമോ? പത്ത് കോടി രൂപ വരെ ഈടില്ലാതെ നൽകാൻ ബാങ്കുകൾക്ക് ഇപ്പോൾ അനുമതിയുണ്ട്. പുതിയ ഷോപ്പ് തുടങ്ങുന്ന സുഹൃത്തിന് ഇത് അയച്ചു കൊടുക്കൂ.',
+ cap_en='Did you know about the CGTMSE scheme for collateral-free business loans? Banks can now offer up to 10 crore without security for eligible units. Send this to a friend starting a new shop.',
+ cap_mg='Business aavashyangalkkayi eedillathe loan labhikkan CGTMSE schemine kurichu ariyaamo? Pathu kodi roopa vare eedillathe nalkaan bankukalkku ippol anumathiyundu. Puthiya shop thudangunna suhruthinu ithu ayachu kodukkoo.')
+
+duo('fft041', 'stock_credit', 'B', 'teashop', '3 കാര്യം: കടമായി സ്റ്റോക്ക്\nഎടുക്കുമ്പോൾ ശ്രദ്ധിക്കാൻ', [('A', 'wide', 'വിഷ്ണൂ, സപ്ലയർ സ്റ്റോക്ക് കടമായി തരുന്നുണ്ട്, അത് എടുക്കുന്നതല്ലേ ലോൺ എടുക്കുന്നതിനേക്കാൾ നല്ലത്?'), ('V', 'V', 'അനൂ, അല്ല, സ്റ്റോക്ക് ക്രെഡിറ്റിന് പലപ്പോഴും നമ്മൾ അറിയാത്ത ചില ഒളിഞ്ഞ ചെലവുകൾ ഉണ്ടാകും.'), ('A', 'A', 'അതെന്താണ് അങ്ങനെ പറയുന്നത്, പലിശ കൊടുക്കണ്ടല്ലോ?'), ('V', 'wide', 'ഒന്ന്, ക്യാഷ് ഡിസ്കൗണ്ട് നഷ്ടപ്പെടും. രണ്ട്, ക്രെഡിറ്റ് പ്രൈസ് ക്യാഷ് പ്രൈസിനേക്കാൾ കൂടുതലായിരിക്കും.'), ('V', 'V', 'മൂന്ന്, ഈ അധിക തുക ബാങ്ക് പലിശയേക്കാൾ കൂടുതലാണോ എന്ന് കണക്ക് കൂട്ടി നോക്കണം.'), ('A', 'wide', 'ശരിയാണ്, വെറുതെ കിട്ടുന്നതാണെന്ന് കരുതി ഇനി എടുക്കില്ല.')],
+ 'ക്യാഷ് ഡിസ്കൗണ്ട് നോക്കി\nലാഭം കണക്കാക്കുക', topics.CTAS['fundfit'][1], theme='tip',
+ cap_ml='നിങ്ങളുടെ ബിസിനസിൽ സപ്ലയർമാരിൽ നിന്ന് കടമായി സാധനങ്ങൾ വാങ്ങാറുണ്ടോ? ഇതിലൂടെ ലഭിക്കുന്ന ക്യാഷ് ഡിസ്കൗണ്ടുകൾ നഷ്ടപ്പെടുന്നത് ഒരു വലിയ നഷ്ടമാണ്. ഇത് നിങ്ങളുടെ ബിസിനസ് സുഹൃത്തിന് അയച്ചു കൊടുക്കൂ.',
+ cap_en='Do you buy stock on credit from suppliers? Losing out on cash discounts can be costlier than a bank loan interest. Send this to your business friend.',
+ cap_mg='Ningalude businessil suppliersil ninnu kadamaayi saadhanangal vaangaarundo? Ithiloode labhikkunna cash discountukal nashtappedunnathu oru valiya nashtamaanu. Ithu ningalude business suhruthinu ayachu kodukkoo.')
+
